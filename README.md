@@ -2,7 +2,7 @@
 
 A static page: `index.html` and the pictures in `img/`. There is no build step and no back end.
 
-## Before it goes public
+## Details to fill in
 
 Fill in the `SITE` block at the top of `index.html`:
 
@@ -12,7 +12,11 @@ Fill in the `SITE` block at the top of `index.html`:
 - `experience`: check the wording
 - `web3formsKey`: from web3forms.com, so the form can email enquiries
 
-Anything left empty shows on the page as dashed gold text.
+Anything left empty stays off the page until you fill it in.
+
+## Icons
+
+From [Lucide](https://lucide.dev), ISC license.
 
 ## See it locally
 
