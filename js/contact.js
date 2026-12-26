@@ -49,18 +49,22 @@ form.addEventListener("submit", async e => {
   if (send.disabled) return;
   status.textContent = "";
   if (!valid()) return;
-  const data = new FormData(form);
-  data.set("_subject", "New Faultmark enquiry: " + value("pack"));
-  data.set("_url", location.href.split(/[?#]/)[0]);
+  const sent = () => {
+    form.reset();
+    status.textContent = "Enquiry sent. We'll reply by email.";
+  };
+  const { _honey, ...fields } = Object.fromEntries(new FormData(form));
+  if (_honey) return sent(); // Only a bot fills in the hidden box
+  /* FormSubmit's direct sending expects JSON. Other formats can arrive as a blank email. */
+  const body = JSON.stringify({ ...fields, website: value("link") || "Not given", _subject: "New Faultmark enquiry: " + value("pack") });
   send.disabled = true;
   send.textContent = "Sending";
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
   try {
-    const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: data, headers: { Accept: "application/json" }, signal: stop.signal });
+    const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body, headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: stop.signal });
     const out = await res.json();
     if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
-    form.reset();
-    status.textContent = "Enquiry sent. We'll reply by email.";
+    sent();
   } catch { failed(); }
   clearTimeout(timer);
   send.disabled = false;
