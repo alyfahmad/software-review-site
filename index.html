@@ -4,282 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faultmark: software testing and code review</title>
-<meta name="description" content="We test software, read the code behind it and trace each bug to its cause. You get a written report, and we can fix what it finds.">
+<meta name="description" content="More than 1,000 releases tested. We test software, read the code behind it, trace each bug to its cause, and can fix what we find.">
 <meta name="theme-color" content="#0a181a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102427'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e3bd82' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ff5b3d'/%3E%3C/svg%3E">
-
-<script>
-/* ------------------------------------------------------------------
-   EDIT THIS BLOCK. Nothing else on the page needs to change.
-   Anything left as "" stays off the page until you fill it in.
-------------------------------------------------------------------- */
-const SITE = {
-  name: "Faultmark",               // Business name
-  email: "alyfahmad@gmail.com",    // Address clients can write to
-  experience: "13 years", // Combined experience in software
-  prices: ["", "", "", ""], // Black box review, Code and architecture review, Review and fix,
-                          // Test automation. For example "From $500", or "Priced per project"
-  web3formsKey: ""        // Free key from web3forms.com. Enquiries then arrive by email.
-};
-</script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap">
-<style>
-:root{color-scheme:dark;--ground:#0a181a;--deep:#071214;--raised:#102427;--ink:#eef2f1;--soft:#9db0ae;--gold:#e3bd82;--bug:#ff7a5f;--red:#d3331a;--hair:rgba(220,240,238,.14);--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.3,0,.1,1);--check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--ground)}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 "Geist","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,ol,dl,dd,pre{margin:0;padding:0}
-ul,ol{list-style:none}
-h1,h2,h3{font-weight:500;text-wrap:balance}
-h1{font-size:clamp(36px,4.7vw,72px);line-height:1.06;letter-spacing:-.032em}
-h2{font-size:clamp(30px,3.6vw,54px);line-height:1.12;letter-spacing:-.026em}
-h3{font-size:21px;line-height:1.3;letter-spacing:-.012em}
-p,li,dd{text-wrap:pretty}
-.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
-button,input,select,textarea{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-[hidden]{display:none!important}
-.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
-section{padding-block:clamp(64px,8.4vw,132px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 24px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--ground);font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
-.btn:hover{background:#f2d3a2;border-color:#f2d3a2}
-.btn.line{background:transparent;color:var(--ink);border-color:rgba(220,240,238,.32)}
-.btn.line:hover{border-color:var(--gold);color:var(--gold)}
-.btn:disabled{opacity:.6;cursor:default}
-
-header{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:18px}
-.name{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:19px;font-weight:600;letter-spacing:-.012em;text-decoration:none}
-.name svg{width:24px;height:24px}
-nav{display:flex;gap:clamp(20px,3vw,40px)}
-nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;transition:color .2s var(--ease)}
-nav a:hover{color:var(--gold)}
-
-/* Opening */
-.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding-block:clamp(20px,3vw,44px) clamp(28px,3vw,44px)}
-.lead{font-size:18px;color:#c3d0ce;max-width:29em}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-
-/* The checkout and its inspector */
-.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(24px,3vw,48px);align-items:start}
-/* The checkout is the top sheet of a real 3D stack. .open lifts the sheets apart. */
-.stage{position:relative;perspective:1900px;-webkit-user-select:none;user-select:none}
-.stack{position:relative;transform-style:preserve-3d;transform:translate3d(0,var(--up,0px),0) scale(var(--s,1)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));transition:transform .9s var(--ease)}
-.stack.live{transition-duration:.12s}
-.sheet3{border:1px solid rgba(220,240,238,.2);border-radius:16px;overflow:hidden}
-.app{position:relative;display:flex;flex-direction:column;background:#f5f7f6;color:#10201f;color-scheme:light}
-.deep{position:absolute;inset:0;background:linear-gradient(150deg,#1b3537,#0c1d1f 70%);transform:translate3d(0,calc(var(--k)*9px),calc(var(--k)*-14px));transition:transform .9s var(--ease),opacity .6s var(--ease);font:400 20px/1.7 var(--mono);color:#6f8c89}
-.open .deep{background:linear-gradient(150deg,rgba(32,64,66,.86),rgba(12,29,31,.8) 70%)}
-.open .deep.dim{opacity:.22}
-.open .deep{transform:translate3d(0,0,calc(var(--k)*var(--g,160px)*-1))}
-.deep>b{position:absolute;right:22px;bottom:14px;font-weight:500;font-size:24px;color:#c3d0ce}
-.deep pre,.deep table{margin:0;padding:26px 24px;font:inherit}
-.deep table{width:100%;border-spacing:0;padding:16px 0}
-.deep td{padding:7px 24px;border-bottom:1px solid var(--hair)}
-.deep svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#4d6b69;stroke-width:2}
-.fault{position:absolute;left:14px;right:14px;top:var(--y);height:54px;margin-top:-27px;display:flex;align-items:center;padding-inline:16px;border:2px solid #4d6b69;border-radius:10px;background:#132b2d;color:#c3d0ce;font-size:23px;white-space:pre;transition:color .4s var(--ease) var(--d,0s),border-color .4s var(--ease) var(--d,0s),background-color .4s var(--ease) var(--d,0s),box-shadow .4s var(--ease) var(--d,0s)}
-.fault.hit{border-color:var(--bug);background:#4a1c15;color:#ffd9cf;box-shadow:0 0 60px rgba(255,90,60,.55)}
-.fixed .fault{border-color:var(--gold);background:#3a3320;color:#ffe9c4;box-shadow:0 0 46px rgba(227,189,130,.4)}
-.beam{position:absolute;left:var(--x);top:var(--y);width:6px;height:calc(var(--k)*var(--g,160px));margin-left:-3px;transform-origin:50% 0;background:linear-gradient(#ff5b3d,#ffb09c);box-shadow:0 0 22px 3px rgba(255,91,61,.75);opacity:0;pointer-events:none;transform:rotateX(-90deg) rotateY(var(--turn)) scaleY(0);transition:transform .2s var(--ease),opacity .2s}
-.open .beam.hit{opacity:1;transform:rotateX(-90deg) rotateY(var(--turn)) scaleY(1);transition:transform .6s var(--ease) calc(.55s + var(--d,0s)),opacity .1s linear calc(.55s + var(--d,0s)),background .4s,box-shadow .4s}
-.fixed .beam{background:linear-gradient(#e3bd82,#fff0d6);box-shadow:0 0 22px 3px rgba(227,189,130,.7)}
-.under{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;margin-top:44px}
-.under p{font-size:16px;line-height:1.45;color:#c3d0ce}
-.under .btn{flex:none;gap:10px;min-height:46px;padding:8px 18px}
-.under .i{width:20px;height:20px}
-.open .stage{cursor:grab;touch-action:pan-y}
-.open .stage:active{cursor:grabbing}
-.bar{display:flex;align-items:center;gap:7px;padding:12px 18px;background:#e4e9e7;font:400 14px/1.4 var(--mono);color:#475755}
-.bar i{width:11px;height:11px;border-radius:50%;background:#b9c4c1}
-.bar span{margin-left:12px}
-.shop{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
-.shop>img{display:block;width:100%;height:100%;object-fit:cover}
-.order{display:flex;flex-direction:column;padding:26px 30px 22px 40px;font-size:16px}
-.order h3{font-weight:600;margin-bottom:12px}
-.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-top:1px solid #d3dbd8}
-.row.total{font-weight:600;font-size:21px;border-top-color:#10201f}
-.num{white-space:nowrap;font-variant-numeric:tabular-nums}
-.qty{display:inline-flex;align-items:center;border:1px solid #8b9a97;border-radius:8px}
-.qty button{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;cursor:pointer}
-.qty .i{width:18px;height:18px;stroke-width:2}
-.item{display:flex;align-items:center;gap:12px}
-.item img{display:none}
-.qty output{min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
-.place{width:100%;min-height:52px;border:0;border-radius:8px;background:#0f3b3d;color:#fff;font-weight:600;cursor:pointer;transition:background-color .2s var(--ease)}
-.place:hover{background:#17575a}
-.place:disabled{background:#c9d3d0;color:#33423f;cursor:default}
-.orders{min-height:26px;font-size:15px}
-.faint{min-height:44px;width:100%;padding:0;border:0;background:none;text-align:left;font-size:15px;line-height:1.35;color:#c3cac8;cursor:pointer}
-.fixed .faint{color:#475755}
-.app :focus-visible{outline-color:#0f3b3d}
-.row::before{content:attr(data-n);position:absolute;left:-40px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--red);color:#fff;font:500 14px/26px var(--mono);text-align:center;opacity:0;transform:scale(1.9);transition:opacity .16s var(--ease),transform .26s var(--ease)}
-.row::after{content:"";position:absolute;inset:3px -8px;border:1.5px solid var(--red);border-radius:8px;background:rgba(211,51,26,.07);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
-.row.on::before{opacity:1;transform:none}
-.row.on::after{opacity:1}
-#box{position:absolute;border:1px solid #0b7f86;background:rgba(11,127,134,.10);pointer-events:none;z-index:2}
-#box b{position:absolute;left:-1px;bottom:100%;padding:2px 7px;background:#0a5c61;color:#fff;font:400 13px/1.5 var(--mono);white-space:pre}
-
-.side{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--raised)}
-.finds{flex:1;display:flex;flex-direction:column;padding:22px 26px 20px}
-.finds h3{font-variant-numeric:tabular-nums;margin-bottom:12px}
-.finds ol{flex:1}
-.finds li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding-block:11px;border-top:1px solid var(--hair);font-size:15px;line-height:1.45;color:var(--soft)}
-.finds li>b{font:500 14px/22px var(--mono)}
-.finds li.found>b{color:var(--bug)}
-.finds strong{display:block;font-size:16px;font-weight:500;color:var(--ink)}
-.fixed .finds li.found>b{width:18px;height:18px;margin-top:3px;background:var(--gold);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
-.finds .btn{margin-top:10px;min-height:46px;padding-block:8px}
-#log{height:138px;overflow-y:auto;padding:12px 26px;border-top:1px solid var(--hair);background:var(--deep);font:400 14px/1.7 var(--mono);color:var(--soft);scrollbar-width:thin;scrollbar-color:#34504f transparent}
-#log p{overflow-wrap:anywhere}
-#log .bad{color:var(--bug)}
-#log .good{color:var(--gold)}
-
-/* Services */
-.trace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:clamp(28px,3vw,44px) clamp(32px,5vw,88px)}
-.trace h2{grid-column:2;align-self:end}
-.trace figure{grid-column:1;grid-row:1/3;align-self:center;margin:0 0 0 calc(var(--pad)*-1)}
-.trace img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
-.svc{grid-column:2}
-.svc li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 20px;padding-block:20px;border-top:1px solid var(--hair)}
-.svc li:last-child{padding-bottom:0}
-.svc .i{margin-top:2px;color:var(--gold)}
-.svc p{margin-top:4px;color:var(--soft)}
-
-/* Packages */
-#packages{border-top:1px solid var(--hair)}
-.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:clamp(28px,3.4vw,52px)}
-.packs article{display:flex;flex-direction:column;padding:clamp(20px,2.6vw,36px);border:1px solid var(--hair);border-radius:16px;background:var(--raised)}
-.head{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 20px;align-items:start}
-.depth{width:56px;height:56px;margin-left:-5px;fill:var(--raised);stroke:rgba(220,240,238,.3);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
-.depth .on{stroke:var(--gold);fill:#1d3233}
-.depth .tag{fill:var(--gold);stroke:var(--raised);stroke-width:2}
-.depth .sign{fill:none;stroke:var(--ground);stroke-width:1.8}
-.packs h3{font-size:clamp(21px,1.8vw,26px);line-height:1.25}
-.packs .what{margin-top:6px;color:var(--soft)}
-.packs .price{margin-top:20px;font-size:20px;font-weight:500}
-.packs ul{display:grid;gap:10px;margin-block:24px}
-.packs li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:12px;line-height:1.5}
-.packs li::before{content:"";width:18px;height:18px;margin-top:4px;background:var(--gold);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
-.packs .need{margin-top:auto;padding-top:20px;border-top:1px solid var(--hair);color:var(--soft)}
-.packs .need b{display:block;font-weight:500;color:var(--ink)}
-.packs .btn{align-self:flex-start;margin-top:24px}
-
-/* Report */
-#report{background:var(--deep)}
-.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,96px);align-items:start}
-#report .two{align-items:center}
-.intro{margin-top:16px;font-size:18px;color:var(--soft);max-width:29em}
-.sheet{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--raised)}
-.sheet .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px clamp(20px,2.6vw,36px);border-bottom:1px solid var(--hair);font:400 14px/1.6 var(--mono);color:var(--soft)}
-.sheet .meta span:last-child{color:var(--bug)}
-.sheet .body{padding:clamp(20px,2.6vw,36px)}
-.sheet h3{font-size:clamp(24px,2.1vw,30px);line-height:1.18;letter-spacing:-.018em}
-.sheet dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px 20px;margin-top:24px}
-.sheet dt{font-weight:500}
-.sheet dd{color:#c3d0ce}
-.sheet pre{overflow-x:auto;padding-block:16px;background:var(--deep);border-top:1px solid var(--hair);font:400 14px/1.85 var(--mono);color:var(--soft)}
-.sheet pre span{display:block;width:max-content;min-width:100%;padding-inline:clamp(20px,2.6vw,36px)}
-.sheet .del{background:rgba(255,122,95,.13);color:#ff9d88}
-.sheet .ins{background:rgba(227,189,130,.13);color:#f0d3a6}
-
-/* Expertise */
-#expertise h2{max-width:15em}
-#expertise .intro{max-width:36em}
-.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,3.6vw,56px) clamp(32px,6vw,96px);margin-top:clamp(36px,4.2vw,64px)}
-.fields article{padding-top:22px;border-top:1px solid var(--gold)}
-.fields h3{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.018em;line-height:1.2}
-.fields p{margin-top:12px;max-width:34em;color:#c3d0ce}
-.kit{margin-top:clamp(40px,4.6vw,72px);padding:clamp(20px,2.6vw,36px);border:1px solid var(--hair);border-radius:16px;background:var(--raised)}
-.kit dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,3.4vw,52px);margin-top:20px}
-.kit dt{font-weight:500;color:var(--gold)}
-.kit dd{margin-top:4px;color:#c3d0ce;line-height:1.5}
-
-/* Contact */
-#contact{border-top:1px solid var(--hair)}
-.talk p{margin-top:16px;max-width:27em;color:var(--soft)}
-.talk p a{color:var(--ink)}
-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
-form>div{display:flex;flex-direction:column;gap:8px}
-.full{grid-column:1/-1}
-label{font-weight:500}
-label span{font-weight:400;color:var(--soft)}
-input,select,textarea{width:100%;min-height:52px;padding:12px 15px;border:1px solid #5f7a78;border-radius:8px;background:var(--raised);transition:border-color .2s var(--ease)}
-input:hover,select:hover,textarea:hover{border-color:var(--gold)}
-select{appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e3bd82' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 17px center}
-textarea{min-height:150px;resize:vertical}
-[aria-invalid=true]{border-color:var(--bug)}
-.err{color:#ff9d88;font-size:15px}
-.err:empty,#status:empty{display:none}
-.trap{position:absolute;left:-9999px}
-#status pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;border:1px solid var(--hair);border-radius:8px;padding:16px;margin-block:16px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:28px 36px}
-footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--soft);text-decoration:none}
-footer a:hover{color:var(--gold)}
-footer a .i{width:18px;height:18px}
-
-@media(min-width:1101px){.app{min-height:560px}.side{min-height:560px}}
-@media(max-width:1100px){
-  .shop{grid-template-columns:minmax(0,1fr)}
-  .shop>img{height:210px;object-position:50% 14%}
-}
-@media(max-width:899px){
-  .kit dl{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero,.two,.trace,.packs{grid-template-columns:minmax(0,1fr)}
-  .trace{grid-template-rows:none;gap:20px}
-  .trace h2,.trace figure,.svc{grid-column:1;grid-row:auto}
-  .trace figure{margin:0 calc(var(--pad)*-1)}
-  .trace img{max-width:560px;margin-inline:auto}
-}
-@media(max-width:699px){
-  body{font-size:16px}
-  header{padding-block:10px}
-  nav a:nth-child(odd){display:none}
-  .hero{gap:16px;padding-block:20px 32px}
-  .lead,.intro{font-size:17px;line-height:1.55}
-  .acts{gap:12px;margin-top:24px}
-  .acts .btn{flex:1 1 auto;padding-inline:12px}
-  .lab{grid-template-columns:minmax(0,1fr);gap:28px}
-  .deep{font-size:18px}
-  .under{margin-top:40px;gap:12px}
-  .under p{font-size:15px}
-  .under .btn{padding-inline:14px}
-  .trace figure{display:none}
-  .bar{padding:10px 16px;font-size:13px}
-  .shop>img{display:none}
-  .item img{display:block;width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:50% 20%}
-  .order{padding:16px 20px 8px}
-  .order h3{margin-bottom:8px}
-  #r-qty{min-height:64px}
-  #r-faint{min-height:44px;margin-bottom:4px}
-  .row::before{left:-18px;top:3px;width:22px;height:22px;margin-top:-9px;font-size:13px;line-height:22px;z-index:1}
-  .orders{min-height:22px;font-size:14px}
-  .finds{padding:20px}
-  #log{height:112px;padding:12px 20px;font-size:13px}
-  .svc li{gap:0 16px;padding-block:16px}
-  .packs{gap:16px}
-  .packs .btn,#send{align-self:stretch;width:100%}
-  .head{grid-template-columns:auto minmax(0,1fr);gap:0 14px;align-items:center}
-  .head>div{display:contents}
-  .head .what,.head .price{grid-column:1/-1}
-  .packs .what{margin-top:14px}
-  .packs ul{margin-block:20px}
-  .depth{width:48px;height:48px;margin-left:-4px}
-  .fields{grid-template-columns:minmax(0,1fr);gap:28px}
-  .fields article{padding-top:18px}
-  .fields p{margin-top:8px}
-  .kit dl{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
-  form,.sheet dl{grid-template-columns:minmax(0,1fr)}
-  form{gap:20px}
-  .sheet dl{gap:4px;margin-top:20px}
-  .sheet dd+dt{margin-top:12px}
-  .sheet pre{font-size:13px}
-  footer{padding-block:16px 24px}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-</style>
+<link rel="stylesheet" href="css/site.css">
 </head>
 <body id="top">
 
@@ -295,28 +26,28 @@ footer a .i{width:18px;height:18px}
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2.5 2.5 7.5 12 12.5l9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16.5 9.5 5 9.5-5"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
-  <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
   <symbol id="mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#e3bd82" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#ff7a5f"/></symbol>
 </defs></svg>
 
 <div class="wrap">
   <header>
-    <a class="name" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span data-fill="name"></span></a>
+    <a class="name" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Faultmark</a>
     <nav aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#packages">Packages</a>
-      <a href="#expertise">Expertise</a>
-      <a href="#contact">Contact</a>
+      <a href="#services" class="wide">Services</a>
+      <a href="#expertise" class="wide">Expertise</a>
+      <a href="packages.html">Packages</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
     </nav>
   </header>
 
   <div class="hero">
     <h1>This checkout has four bugs. Can you find them?</h1>
     <div>
-      <p class="lead">We test software, read the code behind it and trace each bug to its cause. You get a written report, and we can fix what it finds.</p>
+      <p class="lead">We've tested more than 1,000 releases. We read the code behind your software, trace each bug to its cause and write it up. We can fix it too.</p>
       <div class="acts">
-        <a class="btn" href="#contact">Request a review</a>
-        <a class="btn line" href="#packages">See the packages</a>
+        <a class="btn" href="contact.html">Request a review</a>
+        <a class="btn line" href="packages.html">See the packages</a>
       </div>
     </div>
   </div>
@@ -396,7 +127,7 @@ form.onsubmit = pay;</pre>
         <li><svg class="i" aria-hidden="true"><use href="#i-code"/></svg><div><h3>Code review</h3><p>Bugs, risky shortcuts and parts that will be hard to change later.</p></div></li>
         <li><svg class="i" aria-hidden="true"><use href="#i-data"/></svg><div><h3>Database check</h3><p>Slow queries, missing indexes, and table design that will cause trouble as your data grows.</p></div></li>
         <li><svg class="i" aria-hidden="true"><use href="#i-parts"/></svg><div><h3>Architecture review</h3><p>How your services connect, and where one failure would take the rest down with it.</p></div></li>
-        <li><svg class="i" aria-hidden="true"><use href="#i-safe"/></svg><div><h3>Security audit</h3><p>A basic audit looks for known weaknesses. An advanced audit goes further.</p></div></li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-safe"/></svg><div><h3>Security audit</h3><p>We look for known weaknesses, such as those in the OWASP Top 10. You can add an advanced audit.</p></div></li>
         <li><svg class="i" aria-hidden="true"><use href="#i-loop"/></svg><div><h3>Test automation</h3><p>Tests that run each time you release, so a fixed bug stays fixed.</p></div></li>
       </ul>
     </div>
@@ -405,63 +136,13 @@ form.onsubmit = pay;</pre>
   <section id="packages">
     <div class="wrap">
       <h2>Choose how deep we go</h2>
-      <div class="packs">
-        <article>
-          <div class="head">
-            <svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 33 50 43 28 53 6 43z"/><path d="M28 23 50 33 28 43 6 33z"/><path d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/></svg>
-            <div><h3>Black box review</h3><p class="what">We test your live site from the outside, without seeing any code.</p><p class="price" data-price="0"></p></div>
-          </div>
-          <ul>
-            <li>Functional testing</li>
-            <li>Speed, accessibility, ease of use, browsers and devices</li>
-            <li>A written report</li>
-          </ul>
-          <p class="need"><b>What we need from you</b>A link, and a test account if people log in.</p>
-          <a class="btn line" href="#contact" data-pick="Black box review">Ask about this package</a>
-        </article>
-        <article>
-          <div class="head">
-            <svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path class="on" d="M28 33 50 43 28 53 6 43z"/><path class="on" d="M28 23 50 33 28 43 6 33z"/><path class="on" d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/></svg>
-            <div><h3>Code and architecture review</h3><p class="what">You give us access, and we look at how the system is built.</p><p class="price" data-price="1"></p></div>
-          </div>
-          <ul>
-            <li>Everything in Black box review</li>
-            <li>Back-end code review</li>
-            <li>Database optimization check</li>
-            <li>Architecture review</li>
-            <li>Basic security audit</li>
-          </ul>
-          <p class="need"><b>What we need from you</b>Access to read your code, database and architecture.</p>
-          <a class="btn line" href="#contact" data-pick="Code and architecture review">Ask about this package</a>
-        </article>
-        <article>
-          <div class="head">
-            <svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path class="on" d="M28 33 50 43 28 53 6 43z"/><path class="on" d="M28 23 50 33 28 43 6 33z"/><path class="on" d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/><circle class="tag" cx="45" cy="45" r="10"/><path class="sign" d="m40.5 45.5 3 3 6-6.5"/></svg>
-            <div><h3>Review and fix</h3><p class="what">We do the full review, then fix the issues in the report.</p><p class="price" data-price="2"></p></div>
-          </div>
-          <ul>
-            <li>Everything in Code and architecture review</li>
-            <li>Fixes for the issues we report</li>
-            <li>Advanced security audit, if you want one</li>
-          </ul>
-          <p class="need"><b>What we need from you</b>Access to change your code, and someone to approve the changes.</p>
-          <a class="btn line" href="#contact" data-pick="Review and fix">Ask about this package</a>
-        </article>
-        <article>
-          <div class="head">
-            <svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 33 50 43 28 53 6 43z"/><path d="M28 23 50 33 28 43 6 33z"/><path d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/><circle class="tag" cx="45" cy="45" r="10"/><path class="sign" d="M49.5 44a5 5 0 0 0-9-1.500m0-2.5v2.700h2.700M40.500 46a5 5 0 0 0 9 1.500m0 2.5v-2.700h-2.700"/></svg>
-            <div><h3>Test automation</h3><p class="what">We write automated tests for the parts your customers rely on, so a fixed bug can't come back unnoticed. Add it to any package, or take it on its own.</p><p class="price" data-price="3"></p></div>
-          </div>
-          <ul>
-            <li>Browser and mobile tests for your main customer journeys</li>
-            <li>API tests for the services behind them</li>
-            <li>Set up to run on each release</li>
-            <li>A handover, so your team can add more</li>
-          </ul>
-          <p class="need"><b>What we need from you</b>Access to your code, and a test environment.</p>
-          <a class="btn line" href="#contact" data-pick="Test automation">Ask about this package</a>
-        </article>
-      </div>
+      <ul class="pick">
+        <li><a href="packages.html#black-box"><svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 33 50 43 28 53 6 43z"/><path d="M28 23 50 33 28 43 6 33z"/><path d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/></svg><div><h3>Black box review</h3><p>We test your live site from the outside, the way your customers use it.</p></div></a></li>
+        <li><a href="packages.html#code"><svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path class="on" d="M28 33 50 43 28 53 6 43z"/><path class="on" d="M28 23 50 33 28 43 6 33z"/><path class="on" d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/></svg><div><h3>Code and architecture review</h3><p>We read your code, database and architecture to find out why things break.</p></div></a></li>
+        <li><a href="packages.html#fix"><svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path class="on" d="M28 33 50 43 28 53 6 43z"/><path class="on" d="M28 23 50 33 28 43 6 33z"/><path class="on" d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/><circle class="tag" cx="45" cy="45" r="10"/><path class="sign" d="m40.5 45.5 3 3 6-6.5"/></svg><div><h3>Review and fix</h3><p>We do the full review, then fix the issues in the report.</p></div></a></li>
+        <li><a href="packages.html#automation"><svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 33 50 43 28 53 6 43z"/><path d="M28 23 50 33 28 43 6 33z"/><path d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/><circle class="tag" cx="45" cy="45" r="10"/><path class="sign" d="M49.5 44a5 5 0 0 0-9-1.500m0-2.5v2.700h2.700M40.500 46a5 5 0 0 0 9 1.500m0 2.5v-2.700h-2.700"/></svg><div><h3>Test automation</h3><p>We write tests that run on each release, so a fixed bug can't come back unnoticed.</p></div></a></li>
+      </ul>
+      <a class="btn line" href="packages.html">Compare the packages</a>
     </div>
   </section>
 
@@ -489,7 +170,7 @@ form.onsubmit = pay;</pre>
   <section id="expertise">
     <div class="wrap">
       <h2>We build software too, so we know where it breaks</h2>
-      <p class="intro">Faultmark brings together <span data-fill="experience"></span> of combined experience in testing and development.</p>
+      <p class="intro">Four kinds of product we know from the inside.</p>
       <div class="fields">
         <article>
           <h3>Payments and fintech</h3>
@@ -501,11 +182,11 @@ form.onsubmit = pay;</pre>
         </article>
         <article>
           <h3>Health software</h3>
-          <p>We've built patient visit screens, AI summaries of clinical notes, and tools that match insurance payments. We know billing and medical record integrations, and have HIPAA privacy training on the team.</p>
+          <p>We've built patient visit screens, AI summaries of clinical notes, and tools that match insurance payments. We know billing and medical record integrations, and what HIPAA asks of patient data.</p>
         </article>
         <article>
           <h3>Web, mobile and SaaS</h3>
-          <p>We've taken more than 20 major app releases through testing and cut one product's test cycle by about 70%. Tests we built save over 250 hours of manual work a year.</p>
+          <p>We take web apps, mobile apps and large SaaS platforms from the first test plan to release day. We test by hand where judgment matters, and automate the checks you need on every build.</p>
         </article>
       </div>
       <div class="kit">
@@ -516,315 +197,30 @@ form.onsubmit = pay;</pre>
           <div><dt>APIs and load</dt><dd>Postman, Charles Proxy, JMeter</dd></div>
           <div><dt>Data</dt><dd>SQL Server, MySQL, Azure Data Factory, Azure Synapse, Power BI</dd></div>
           <div><dt>AI voice</dt><dd>Bland AI, LiveKit, Twilio</dd></div>
-          <div><dt>Cloud and security</dt><dd>AWS and Azure certificates and OWASP Top 10 security training on the team</dd></div>
+          <div><dt>Cloud and security</dt><dd>AWS, Azure, Grafana, OWASP Top 10</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap two">
-      <div class="talk">
-        <h2>Tell us what to test</h2>
-        <p>Send a link and a few lines about what worries you. We'll reply by email.</p>
-        <p hidden id="mail">Or write to <a></a></p>
-      </div>
-      <form id="form" novalidate>
-        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></div>
-        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
-        <div><label for="f-link">Link to your site <span>(optional)</span></label><input id="f-link" name="website" inputmode="url" autocomplete="url"></div>
-        <div><label for="f-pack">Package</label><select id="f-pack" name="package"><option>Not sure yet</option><option>Black box review</option><option>Code and architecture review</option><option>Review and fix</option><option>Test automation</option></select></div>
-        <div class="full"><label for="f-msg">What should we look at?</label><textarea id="f-msg" name="message" aria-describedby="e-msg"></textarea><span class="err" id="e-msg"></span></div>
-        <div class="trap" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="botcheck" tabindex="-1" autocomplete="off"></div>
-        <div class="full"><button class="btn" id="send">Send enquiry</button></div>
-        <div class="full" id="status" role="status"></div>
-      </form>
+  <section class="last">
+    <div class="wrap">
+      <div><h2>Tell us what to test</h2><p class="intro">Send a link and a few lines about what worries you. We'll reply by email.</p></div>
+      <div class="acts"><a class="btn" href="contact.html">Request a review</a><a class="btn line" href="faq.html">Read the FAQ</a></div>
     </div>
   </section>
 </main>
 
 <footer class="wrap">
-  <span class="name"><svg aria-hidden="true"><use href="#mark"/></svg><span data-fill="name"></span></span>
-  <a href="#top">Back to top<svg class="i" aria-hidden="true"><use href="#i-up"/></svg></a>
+  <a class="name" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg>Faultmark</a>
+  <nav aria-label="Footer">
+    <a href="#services">Services</a>
+    <a href="#expertise">Expertise</a>
+    <a href="packages.html">Packages</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Contact</a>
+  </nav>
 </footer>
-
-<script>
-{
-const $ = id => document.getElementById(id);
-
-/* Details from the block at the top of the file */
-document.querySelectorAll("[data-fill]").forEach(el => { el.textContent = SITE[el.dataset.fill].replace(/^(\d+) /, "$1\u00a0"); });
-document.querySelectorAll("[data-price]").forEach(el => { el.textContent = SITE.prices[el.dataset.price]; el.hidden = !el.textContent; });
-if (SITE.email) {
-  const a = $("mail").querySelector("a");
-  a.textContent = SITE.email; a.href = "mailto:" + SITE.email; $("mail").hidden = false;
-}
-if (SITE.name) document.title = SITE.name + ": software testing and code review";
-
-/* Checkout. The bugs here are deliberate, and "Fix all four" removes them. */
-const bugs = [
-  { row: "r-total", title: "The total is $10 too high", text: "In the code, an extra 10 was left in the sum.", now: "The total adds up", hint: "" },
-  { row: "r-qty", title: "Quantity goes below zero", text: "In the database, nothing stops a negative quantity.", now: "Quantity stops at one", hint: "Try the minus button." },
-  { row: "r-place", title: "Two presses make two orders", text: "In the architecture, the order service accepts the same cart twice.", now: "One cart makes one order", hint: "Try pressing Place order twice." },
-  { row: "r-faint", title: "The returns note is too faint", text: "On the screen, contrast is 1.6 to 1. The minimum is 4.5.", now: "The returns note is readable", hint: "Try tapping the text that's hard to read." }
-];
-let found, fixed, qty, orders, id;
-const money = n => (n < 0 ? "−$" : "$") + Math.abs(n).toFixed(2);
-const log = (text, kind) => {
-  const p = document.createElement("p");
-  p.textContent = text;
-  if (kind) p.className = kind;
-  $("log").append(p);
-  while ($("log").childElementCount > 40) $("log").firstChild.remove();
-  $("log").scrollTop = 1e6;
-};
-const list = () => {
-  $("finds").replaceChildren(...bugs.map((b, i) => {
-    const li = document.createElement("li"), n = document.createElement("b"), d = document.createElement("div");
-    n.textContent = fixed ? "" : i + 1;
-    li.className = found.has(i) ? "found" : "";
-    if (found.has(i)) {
-      const s = document.createElement("strong");
-      s.textContent = fixed ? b.now : b.title;
-      d.append(s, fixed ? "Fixed. Try it again." : b.text);
-    } else d.textContent = b.hint;
-    li.append(n, d);
-    $(b.row).classList.toggle("on", found.has(i) && !fixed);
-    return li;
-  }));
-  $("count").textContent = fixed ? "All four fixed" : found.size === 4 ? "All four found" : found.size + " of 4 bugs found";
-  $("next").textContent = fixed ? "Start over" : found.size === 4 ? "Fix all four" : "Show all four";
-  $("next").classList.toggle("line", fixed || found.size < 4);
-  $("lab").classList.toggle("fixed", fixed);
-};
-const find = i => {
-  if (fixed || found.has(i)) return;
-  found.add(i);
-  list();
-  lift(i);
-};
-
-/* The 3D stack. lift() takes the sheets apart, fold() closes them again. */
-const stage = $("stage"), stack = $("stack"), app = $("app");
-const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const parts = [["total = items + 6 + 10", "total = items + 6"], ["1047  desk lamp   -1", "CHECK (qty >= 1)"], ["Orders: same cart, x2", "Orders: 1 per cart"]];
-let open = false, turn, base = 57, timer, dragged = false;
-const place = el => { let x = 0, y = 0; for (let n = el; n && n !== app; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
-const pose = () => {
-  const W = app.offsetWidth, H = app.offsetHeight, css = (k, v) => stack.style.setProperty(k, v);
-  if (!open) { css("--up", "0px"); css("--s", 1); css("--rx", "0deg"); css("--ry", "0deg"); css("--rz", "0deg"); return; }
-  const rad = Math.PI / 180, a = turn.x * rad, z = 38 * rad;
-  const wide = W * Math.cos(z) + H * Math.sin(z), tall = (W * Math.sin(z) + H * Math.cos(z)) * Math.cos(base * rad);
-  const s = Math.min(.66, W * .97 / wide), drop = Math.max(0, H * (base > 60 ? 1.1 : 1.04) - tall * s), g = Math.min(drop / (3 * Math.sin(base * rad) * s), 320);
-  css("--g", g + "px"); css("--s", s); css("--up", -1.5 * g * Math.sin(a) * s + "px");
-  css("--rx", turn.x + "deg"); css("--ry", "0deg"); css("--rz", turn.z + "deg");
-};
-const mark = () => {
-  const W = app.offsetWidth, H = app.offsetHeight;
-  [["total", .5], ["minus", .5], ["place", .5]].forEach(([el, f], i) => {
-    const q = place($(el)), row = place($(bugs[i].row)), y = row.y + row.h / 2 + "px", x = q.x + q.w * f + "px";
-    $("f-" + i).style.setProperty("--y", y);
-    $("f-" + i).textContent = parts[i][fixed ? 1 : 0];
-    $("f-" + i).classList.toggle("hit", found.has(i));
-    document.querySelectorAll(`.beam[data-i="${i}"]`).forEach(b => { b.style.setProperty("--x", x); b.style.setProperty("--y", y); b.classList.toggle("hit", found.has(i)); });
-  });
-  const c = place($("r-place")).y + 40, box = (x, y, w, t) => `<rect x="${x}" y="${y}" width="${w}" height="50" rx="10"/><text x="${x + w / 2}" y="${y + 32}" text-anchor="middle" stroke="none" fill="#9db0ae">${t}</text>`;
-  $("wires").innerHTML = `<path d="M${W * .5} 80V${c}M${W * .5} ${c * .5}H${W * .24}V${c * .72}M${W * .5} ${c * .5}H${W * .76}V${c * .72}"/>` + box(W * .5 - 75, 36, 150, "Checkout") + box(W * .24 - 62, c * .5 + 34, 124, "Email") + box(W * .76 - 62, c * .5 + 34, 124, "Cache");
-};
-const say = text => {
-  $("say").textContent = text || (fixed ? "All fixed. Try to break it again." : found.size === 4 ? "That's all four." : `${4 - found.size} bugs left. Tap around to find ${found.size === 3 ? "it" : "them"}.`.replace("1 bugs", "1 bug"));
-  $("view").lastElementChild.textContent = !open ? "See inside" : fixed || found.size === 4 ? "Close it" : "Keep looking";
-};
-const lift = i => {
-  clearTimeout(timer);
-  open = true;
-  base = app.offsetWidth > app.offsetHeight ? 65 : 57;
-  turn = { x: base, z: -38 };
-  $("lab").classList.add("open");
-  stack.classList.remove("live");
-  if (app.contains(document.activeElement)) $("view").focus({ preventScroll: true });
-  app.inert = true;
-  $("box").hidden = true;
-  document.querySelectorAll(".deep").forEach(d => { const k = +d.style.getPropertyValue("--k"); d.classList.toggle("dim", i < 3 && !fixed && k !== i + 1); });
-  mark(); pose();
-  say(i === undefined ? "Drag to turn it. Each beam runs from a bug to its cause." : bugs[i].text);
-};
-const fold = () => {
-  clearTimeout(timer);
-  open = false;
-  $("lab").classList.remove("open");
-  stack.classList.remove("live");
-  app.inert = false;
-  pose(); say();
-};
-$("view").onclick = () => open ? fold() : lift();
-stage.addEventListener("pointerdown", e => {
-  dragged = false;
-  if (!open) return;
-  clearTimeout(timer);
-  const x = e.clientX, y = e.clientY, from = { ...turn };
-  const move = m => {
-    if (Math.abs(m.clientX - x) + Math.abs(m.clientY - y) > 6) dragged = true;
-    if (!dragged) return;
-    stack.classList.add("live");
-    turn = { x: Math.max(30, Math.min(78, from.x - (m.pointerType === "touch" ? 0 : (m.clientY - y) * .15))), z: Math.max(-80, Math.min(10, from.z - (m.clientX - x) * .25)) };
-    pose();
-  };
-  const end = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end); };
-  addEventListener("pointermove", move); addEventListener("pointerup", end); addEventListener("pointercancel", end);
-});
-stage.addEventListener("click", e => { if (open && !dragged && !app.contains(e.target)) fold(); });
-addEventListener("resize", () => { mark(); pose(); });
-const draw = () => {
-  $("qty").textContent = String(qty).replace("-", "−");
-  $("items").textContent = money(qty * 40);
-  $("total").textContent = money(qty * 40 + (fixed ? 6 : 16));
-  $("place").disabled = fixed && orders > 0;
-  $("place").textContent = fixed && orders > 0 ? "Order placed" : "Place order";
-  $("orders").textContent = !orders ? "" : orders === 1 ? "1 order placed. Thank you." : orders + " orders placed. " + orders + " payments taken.";
-};
-const start = () => {
-  found = new Set([0]); fixed = false; qty = 1; orders = 0; id = 1041;
-  $("log").replaceChildren();
-  log("GET /checkout 200");
-  log("total: expected 46.00, got 56.00", "bad");
-  list(); draw(); mark(); fold();
-};
-$("minus").onclick = () => {
-  if (fixed && qty <= 1) return log("qty stays at 1", "good");
-  qty = Math.max(-9, qty - 1);
-  draw();
-  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2), qty < 0 ? "bad" : "");
-  if (qty < 0) find(1);
-};
-$("plus").onclick = () => {
-  qty = Math.min(9, qty + 1);
-  draw();
-  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2));
-};
-$("place").onclick = () => {
-  orders++; id++;
-  draw();
-  log("POST /orders 201, order " + id);
-  if (fixed) return log("button locked after one press", "good");
-  if (orders > 1) { log("same cart, charged again", "bad"); find(2); }
-};
-$("faint").onclick = () => {
-  if (fixed) return log("contrast 7.1, passes", "good");
-  log("contrast 1.6, minimum is 4.5", "bad");
-  find(3);
-};
-/* On a phone the button sits under the stack, so bring the stack back into view */
-const show = () => {
-  const r = stage.getBoundingClientRect(), off = r.top < 0 || r.bottom > innerHeight + 120;
-  if (off) scrollTo({ top: scrollY + r.top - Math.max(16, (innerHeight - r.height - 120) / 2), behavior: still ? "auto" : "smooth" });
-  return off;
-};
-$("next").onclick = () => {
-  const moved = show();
-  if (fixed) return start();
-  if (found.size < 4) { bugs.forEach((b, i) => found.add(i)); log("4 bugs found"); list(); return lift(); }
-  fixed = true; orders = 0; qty = Math.max(1, qty);
-  list(); draw(); lift(); say("Each cause is fixed at its own layer.");
-  timer = setTimeout(fold, still ? 0 : moved ? 4200 : 3200);
-  ["total adds up", "qty can't go below 1", "one order for each cart", "returns note is readable"].forEach(t => log(t, "good"));
-};
-start();
-
-/* Opening move: the stack starts apart, then closes into the checkout */
-if (!still) {
-  lift(0);
-  new IntersectionObserver(([e], o) => {
-    if (!e.isIntersecting) return;
-    o.disconnect();
-    if (open) timer = setTimeout(fold, 3000);
-  }, { threshold: .45 }).observe(stage);
-}
-document.fonts?.ready.then(() => { mark(); pose(); });
-
-/* With a mouse, the checkout leans toward the pointer and shows what is under it, as browser tools do */
-if (matchMedia("(hover:hover)").matches) {
-  const box = $("box");
-  stage.addEventListener("pointermove", e => {
-    if (open || still) return;
-    const r = stage.getBoundingClientRect();
-    stack.classList.add("live");
-    stack.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 9 + "deg");
-    stack.style.setProperty("--rx", ((e.clientY - r.top) / r.height - .5) * -7 + "deg");
-  });
-  app.addEventListener("pointerover", e => {
-    const t = e.target.closest("[data-el]");
-    box.hidden = !t || open;
-    if (box.hidden) return;
-    const q = place(t);
-    box.style.cssText = `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
-    box.firstChild.textContent = t.dataset.el + "  " + q.w + " × " + q.h;
-  });
-  stage.addEventListener("pointerleave", () => { box.hidden = true; if (!open) { stack.classList.remove("live"); pose(); } });
-}
-
-/* Package buttons fill in the form */
-document.querySelectorAll("[data-pick]").forEach(a => a.addEventListener("click", () => { $("f-pack").value = a.dataset.pick; $("f-pack").dispatchEvent(new Event("input", { bubbles: true })); }));
-
-/* Enquiry form. No back end: Web3Forms emails it, or the visitor's own email app does. */
-const form = $("form"), status = $("status");
-const check = (id, err, bad) => {
-  $(err).textContent = bad;
-  $(id).setAttribute("aria-invalid", bad ? "true" : "false");
-  return !bad;
-};
-const valid = () => {
-  const ok = [
-    check("f-name", "e-name", $("f-name").value.trim() ? "" : "Enter your name."),
-    check("f-email", "e-email", /^\S+@\S+\.\S+$/.test($("f-email").value.trim()) ? "" : "Enter an email address, like name@company.com."),
-    check("f-msg", "e-msg", $("f-msg").value.trim() ? "" : "Tell us in a line or two what to look at.")
-  ];
-  if (ok.includes(false)) form.querySelector("[aria-invalid=true]").focus();
-  return !ok.includes(false);
-};
-const failed = () => {
-  status.textContent = "Your enquiry didn't go through, and your text is still here. Try again" + (SITE.email ? ", or write to " + SITE.email + "." : " in a minute.");
-};
-form.addEventListener("submit", async e => {
-  e.preventDefault();
-  status.textContent = "";
-  if (!valid()) return;
-  const v = id => $(id).value.trim();
-
-  if (SITE.web3formsKey) {
-    const data = new FormData(form);
-    if (!v("f-trap")) data.delete("botcheck");
-    data.append("access_key", SITE.web3formsKey);
-    data.append("subject", "Website enquiry: " + v("f-pack"));
-    $("send").disabled = true;
-    $("send").textContent = "Sending";
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data, headers: { Accept: "application/json" } });
-      const out = await res.json();
-      if (res.ok && out.success) {
-        form.reset();
-        status.textContent = "Enquiry sent. We'll reply by email.";
-      } else failed();
-    } catch { failed(); }
-    $("send").disabled = false;
-    $("send").textContent = "Send enquiry";
-    return;
-  }
-
-  if (SITE.email) {
-    const body = `Name: ${v("f-name")}\nEmail: ${v("f-email")}\nSite: ${v("f-link") || "not given"}\nPackage: ${v("f-pack")}\n\n${v("f-msg")}`;
-    const text = document.createElement("pre"), copy = document.createElement("button");
-    text.textContent = body;
-    copy.type = "button"; copy.className = "btn line"; copy.textContent = "Copy message";
-    copy.onclick = () => navigator.clipboard.writeText(body).then(() => { copy.textContent = "Copied"; }, () => getSelection().selectAllChildren(text));
-    status.replaceChildren("Your email app should open with this message, ready to send. If it doesn't, copy it and send it to " + SITE.email + ".", text, copy);
-    location.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Website enquiry: " + v("f-pack")) + "&body=" + encodeURIComponent(body);
-    return;
-  }
-
-  status.textContent = "This form isn't switched on yet, so nothing was sent. Please try again soon.";
-});
-}
-</script>
+<script src="js/demo.js"></script>
 </body>
 </html>
