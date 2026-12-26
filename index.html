@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Software testing and code review</title>
+<meta name="description" content="We test software, read the code behind it and trace each bug to its cause. You get a written report, and we can fix what it finds.">
+<meta name="theme-color" content="#0a181a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102427'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e3bd82' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ff5b3d'/%3E%3C/svg%3E">
+
+<script>
+/* ------------------------------------------------------------------
+   EDIT THIS BLOCK. Nothing else on the page needs to change.
+   Anything left as "" shows on the page in dashed gold, so you can
+   see what is still missing. When all are filled, the draft bar goes.
+------------------------------------------------------------------- */
+const SITE = {
+  name: "",               // Business name
+  email: "",              // Address clients can write to
+  experience: "13 years", // Both resumes added together, January 2020 and November 2020 to now
+  prices: ["", "", ""],   // Black box review, Code and architecture review, Review and fix.
+                          // For example "From $500", or "Priced per project"
+  web3formsKey: ""        // Free key from web3forms.com. Enquiries then arrive by email.
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--ground:#0a181a;--deep:#071214;--raised:#102427;--ink:#eef2f1;--soft:#9db0ae;--gold:#e3bd82;--bug:#ff7a5f;--red:#d3331a;--hair:rgba(220,240,238,.14);--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--pad:clamp(20px,5vw,80px);--ease:cubic-bezier(.3,0,.1,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px;background:var(--ground)}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.6 "Geist","Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,pre{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h1{font-size:clamp(38px,4.7vw,72px);line-height:1.02;letter-spacing:-.042em}
+h2{font-size:clamp(34px,3.7vw,56px);line-height:1.06;letter-spacing:-.036em}
+h3{font-size:23px;line-height:1.25;letter-spacing:-.018em}
+a{color:inherit;text-underline-offset:.25em;text-decoration-thickness:1px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:var(--pad)}
+section{padding-block:clamp(72px,9vw,144px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 24px;border:1px solid var(--gold);border-radius:8px;background:var(--gold);color:var(--ground);font-weight:500;text-decoration:none;cursor:pointer;transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease)}
+.btn:hover{background:#f2d3a2;border-color:#f2d3a2}
+.btn.line{background:transparent;color:var(--ink);border-color:rgba(220,240,238,.32)}
+.btn.line:hover{border-color:var(--gold);color:var(--gold)}
+.btn:disabled{opacity:.6;cursor:default}
+.todo{color:var(--gold);border-bottom:1px dashed var(--gold);text-decoration:none}
+
+#draft{background:var(--deep);color:var(--soft);font-size:15px;padding-block:8px}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;padding-block:18px}
+.name{font-size:19px;font-weight:600;letter-spacing:-.02em;text-decoration:none}
+nav{display:flex;gap:clamp(20px,3vw,40px)}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;transition:color .2s var(--ease)}
+nav a:hover{color:var(--gold)}
+
+/* Opening */
+.hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding-block:clamp(20px,3vw,44px) clamp(28px,3vw,44px)}
+.lead{font-size:18px;color:#c3d0ce;max-width:29em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+
+/* The checkout and its inspector */
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid rgba(220,240,238,.22);border-radius:16px;overflow:hidden;background:var(--raised);box-shadow:0 50px 100px -40px #000}
+.app{position:relative;display:flex;flex-direction:column;background:#f5f7f6;color:#10201f;color-scheme:light}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 18px;background:#e4e9e7;font:400 14px/1.4 var(--mono);color:#475755}
+.bar i{width:11px;height:11px;border-radius:50%;background:#b9c4c1}
+.bar span{margin-left:12px}
+.shop{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.shop img{display:block;width:100%;height:100%;object-fit:cover}
+.order{display:flex;flex-direction:column;padding:26px 30px 22px 40px;font-size:16px}
+.order h3{font-weight:600;margin-bottom:12px}
+.row{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-top:1px solid #d3dbd8}
+.row.total{font-weight:600;font-size:21px;border-top-color:#10201f}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.qty{display:inline-flex;align-items:center;border:1px solid #8b9a97;border-radius:8px}
+.qty button{width:44px;height:44px;border:0;background:none;font-size:20px;cursor:pointer}
+.qty output{min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.place{width:100%;min-height:52px;border:0;border-radius:8px;background:#0f3b3d;color:#fff;font-weight:600;cursor:pointer;transition:background-color .2s var(--ease)}
+.place:hover{background:#17575a}
+.place:disabled{background:#c9d3d0;color:#33423f;cursor:default}
+.orders{min-height:26px;font-size:15px}
+.faint{min-height:44px;width:100%;padding:0;border:0;background:none;text-align:left;font-size:15px;line-height:1.35;color:#c3cac8;cursor:pointer}
+.fixed .faint{color:#475755}
+.app :focus-visible{outline-color:#0f3b3d}
+.row::before{content:attr(data-n);position:absolute;left:-40px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--red);color:#fff;font:500 14px/26px var(--mono);text-align:center;opacity:0;transform:scale(1.9);transition:opacity .16s var(--ease),transform .26s var(--ease)}
+.row::after{content:"";position:absolute;inset:3px -8px;border:1.5px solid var(--red);border-radius:8px;background:rgba(211,51,26,.07);opacity:0;pointer-events:none;transition:opacity .2s var(--ease)}
+.row.on::before{opacity:1;transform:none}
+.row.on::after{opacity:1}
+#box{position:absolute;border:1px solid #0b7f86;background:rgba(11,127,134,.10);pointer-events:none;z-index:2}
+#box b{position:absolute;left:-1px;bottom:100%;padding:2px 7px;background:#0a5c61;color:#fff;font:400 13px/1.5 var(--mono);white-space:pre}
+
+.side{display:flex;flex-direction:column}
+.finds{flex:1;display:flex;flex-direction:column;padding:22px 26px 20px}
+.finds h3{font-variant-numeric:tabular-nums;margin-bottom:12px}
+.finds ol{flex:1}
+.finds li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:0 12px;padding-block:11px;border-top:1px solid var(--hair);font-size:15px;line-height:1.45;color:var(--soft)}
+.finds li>b{font:500 14px/22px var(--mono)}
+.finds li.found>b{color:var(--bug)}
+.finds strong{display:block;font-size:16px;font-weight:500;color:var(--ink)}
+.fixed .finds li.found>b{color:var(--gold);font:500 18px/24px "Geist",Arial,sans-serif}
+.finds .btn{margin-top:10px;min-height:46px;padding-block:8px}
+#log{height:138px;overflow-y:auto;padding:12px 26px;border-top:1px solid var(--hair);background:var(--deep);font:400 14px/1.7 var(--mono);color:var(--soft);scrollbar-width:thin;scrollbar-color:#34504f transparent}
+#log p{overflow-wrap:anywhere}
+#log .bad{color:var(--bug)}
+#log .good{color:var(--gold)}
+
+/* Services */
+.trace{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:32px clamp(32px,5vw,88px);align-items:center}
+.trace figure{margin:0 0 0 calc(var(--pad)*-1)}
+.trace img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.svc{margin-top:36px}
+.svc li{display:grid;grid-template-columns:8.4em minmax(0,1fr);gap:0 20px;padding-block:18px;border-top:1px solid var(--hair)}
+.svc li>span{color:var(--gold);line-height:29px}
+.svc p{margin-top:4px;color:var(--soft)}
+
+/* Packages */
+#packages{border-top:1px solid var(--hair)}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(5,auto) 1fr auto;column-gap:clamp(28px,3.4vw,56px);margin-top:16px}
+.packs article{display:grid;grid-row:span 7;grid-template-rows:subgrid}
+.shot{margin:0 -5% 14px;aspect-ratio:4/3;overflow:hidden}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 82%,transparent);mask-image:radial-gradient(closest-side,#000 82%,transparent)}
+.packs .what{margin-top:10px;color:var(--soft)}
+.packs .price{margin-block:22px;font-size:22px;font-weight:500;letter-spacing:-.015em}
+.packs li{padding-block:11px;border-top:1px solid var(--hair)}
+.packs .need{padding-block:16px 28px;border-top:1px solid var(--gold);color:var(--soft)}
+.packs .need b{display:block;font-weight:500;color:var(--ink)}
+.packs .btn{justify-self:start;align-self:end}
+
+/* Report */
+#report{background:var(--deep)}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,96px);align-items:start}
+#report .two{align-items:center}
+.intro{margin-top:20px;font-size:18px;color:var(--soft);max-width:29em}
+.sheet{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--raised)}
+.sheet .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px clamp(20px,2.6vw,36px);border-bottom:1px solid var(--hair);font:400 14px/1.6 var(--mono);color:var(--soft)}
+.sheet .meta span:last-child{color:var(--bug)}
+.sheet .body{padding:clamp(22px,2.6vw,36px)}
+.sheet h3{font-size:clamp(24px,2.1vw,30px);line-height:1.18;letter-spacing:-.026em}
+.sheet dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px 20px;margin-top:24px}
+.sheet dt{font-weight:500}
+.sheet dd{color:#c3d0ce}
+.sheet pre{overflow-x:auto;padding-block:16px;background:var(--deep);border-top:1px solid var(--hair);font:400 14px/1.85 var(--mono);color:var(--soft)}
+.sheet pre span{display:block;width:max-content;min-width:100%;padding-inline:clamp(20px,2.6vw,36px)}
+.sheet .del{background:rgba(255,122,95,.13);color:#ff9d88}
+.sheet .ins{background:rgba(227,189,130,.13);color:#f0d3a6}
+
+/* Experience */
+#experience h2{max-width:17em;font-size:clamp(36px,4.7vw,72px);line-height:1.03;letter-spacing:-.042em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(28px,3.4vw,56px);margin-top:clamp(40px,4.6vw,72px)}
+.facts li{padding-top:18px;border-top:1px solid var(--gold);font-size:18px;line-height:1.45}
+
+/* Contact */
+#contact{border-top:1px solid var(--hair)}
+.talk p{margin-top:20px;max-width:27em;color:var(--soft)}
+.talk p a{color:var(--ink)}
+.talk p a.todo{color:var(--gold)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}
+form>div{display:flex;flex-direction:column;gap:8px}
+.full{grid-column:1/-1}
+label{font-weight:500}
+label span{font-weight:400;color:var(--soft)}
+input,select,textarea{width:100%;min-height:52px;padding:12px 15px;border:1px solid #5f7a78;border-radius:8px;background:var(--raised);transition:border-color .2s var(--ease)}
+input:hover,select:hover,textarea:hover{border-color:var(--gold)}
+select{appearance:none;-webkit-appearance:none;padding-right:44px;background:var(--raised) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23e3bd82' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 17px center}
+textarea{min-height:150px;resize:vertical}
+[aria-invalid=true]{border-color:var(--bug)}
+.err{color:#ff9d88;font-size:15px}
+.err:empty,#status:empty{display:none}
+.trap{position:absolute;left:-9999px}
+#status pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;border:1px solid var(--hair);border-radius:8px;padding:16px;margin-block:16px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-block:28px 36px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft)}
+
+@media(min-width:1101px){.lab{min-height:570px}}
+@media(max-width:1100px){
+  .shop{grid-template-columns:minmax(0,1fr)}
+  .shop img{height:190px;object-position:50% 26%}
+}
+@media(max-width:899px){
+  .hero,.two,.trace{grid-template-columns:minmax(0,1fr)}
+  .trace figure{margin-inline:calc(var(--pad)*-1)}
+  .trace img{max-width:680px;margin-inline:auto}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .packs{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:56px}
+  .packs article{grid-template-rows:none;grid-row:auto}
+}
+@media(max-width:699px){
+  .lab{grid-template-columns:minmax(0,1fr);margin-inline:-8px}
+  .shop img{height:150px}
+  .order{padding:20px 20px 12px 46px}
+  .row::before{left:-37px}
+  .finds,#log{padding-inline:20px}
+  form,.facts,.sheet dl{grid-template-columns:minmax(0,1fr)}
+  .sheet dl{gap:4px}
+  .sheet dd+dt{margin-top:12px}
+  .svc li{grid-template-columns:minmax(0,1fr)}
+  nav a:first-child{display:none}
+  .acts{gap:10px}.acts .btn{flex:1 1 auto;padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body id="top">
+
+<div id="draft" hidden><div class="wrap">Draft. Dashed gold text marks details still to add.</div></div>
+
+<div class="wrap">
+  <header>
+    <a class="name" href="#top" data-fill="name" data-todo="Business name"></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#packages">Packages</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>This checkout has four bugs. Can you find them?</h1>
+    <div>
+      <p class="lead">We test software, read the code behind it and trace each bug to its cause. You get a written report, and we can fix what it finds.</p>
+      <div class="acts">
+        <a class="btn" href="#contact">Request a review</a>
+        <a class="btn line" href="#packages">See the packages</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab" id="lab">
+    <div class="app" id="app" role="group" aria-label="Sample checkout with four planted bugs">
+      <div class="bar"><i></i><i></i><i></i><span>shop.example/checkout</span></div>
+      <div class="shop">
+        <img src="img/lamp.webp" width="900" height="900" alt="A desk lamp with a dark metal shade and a brass stem." data-el="img.product">
+        <div class="order">
+          <h3 data-el="h3.title">Your order</h3>
+          <div class="row" id="r-qty" data-n="2"><span>Desk lamp</span>
+            <span class="qty" data-el="div.quantity"><button type="button" id="minus" aria-label="One fewer lamp">−</button><output id="qty">1</output><button type="button" id="plus" aria-label="One more lamp">+</button></span></div>
+          <div class="row" data-el="div.items"><span>Lamps, $40 each</span><span class="num" id="items">$40.00</span></div>
+          <div class="row" data-el="div.delivery"><span>Delivery</span><span class="num">$6.00</span></div>
+          <div class="row total" id="r-total" data-n="1" data-el="div.total"><span>Total</span><span class="num" id="total">$56.00</span></div>
+          <div class="row" id="r-place" data-n="3" style="padding-block:10px"><button type="button" class="place" id="place" data-el="button.place-order">Place order</button></div>
+          <div class="orders" id="orders" role="status"></div>
+          <div class="row" id="r-faint" data-n="4" style="border:0"><button type="button" class="faint" id="faint" data-el="small.returns">Lamps can't be returned once opened.</button></div>
+        </div>
+      </div>
+      <div id="box" hidden><b></b></div>
+    </div>
+    <div class="side">
+      <div class="finds">
+        <h3 id="count" aria-live="polite">1 of 4 bugs found</h3>
+        <ol id="finds"></ol>
+        <button type="button" class="btn line" id="next">Show all four</button>
+      </div>
+      <div id="log" role="log" aria-live="off" aria-label="Console" tabindex="0"></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section id="services">
+    <div class="wrap trace">
+      <figure><img src="img/layers.webp" width="1200" height="1350" loading="lazy" alt="The checkout lifted apart into layers: the screen, the code, the database and the connected services. Red lines run from the bugs on the screen down to their causes."></figure>
+      <div>
+        <h2>We follow each bug down to its cause</h2>
+        <ul class="svc">
+          <li><span>Screen</span><div><h3>Functional testing</h3><p>We use your site the way a customer does and record each place it does the wrong thing.</p></div></li>
+          <li><span>Screen</span><div><h3>Non-functional testing</h3><p>Speed, accessibility, ease of use, and how it behaves across browsers and phones.</p></div></li>
+          <li><span>Code</span><div><h3>Code review</h3><p>Bugs, risky shortcuts and parts that will be hard to change later.</p></div></li>
+          <li><span>Database</span><div><h3>Database check</h3><p>Slow queries, missing indexes, and table design that will cause trouble as your data grows.</p></div></li>
+          <li><span>Architecture</span><div><h3>Architecture review</h3><p>How your services connect, and where one failure would take the rest down with it.</p></div></li>
+          <li><span>Every layer</span><div><h3>Security audit</h3><p>A basic audit looks for known weaknesses. An advanced audit goes further.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages">
+    <div class="wrap">
+      <h2>Choose how deep we go</h2>
+      <div class="packs">
+        <article>
+          <div class="shot"><img src="img/outside.webp" width="1080" height="810" loading="lazy" alt="A checkout screen seen from outside, with four bugs marked in red."></div>
+          <h3>Black box review</h3>
+          <p class="what">We test your live site from the outside, without seeing any code.</p>
+          <p class="price"><span data-price="0"></span></p>
+          <ul>
+            <li>Functional testing</li>
+            <li>Speed, accessibility, ease of use, browsers and devices</li>
+            <li>A written report</li>
+          </ul>
+          <p class="need"><b>What we need from you</b>A link, and a test account if people log in.</p>
+          <a class="btn line" href="#contact" data-pick="Black box review">Ask about this package</a>
+        </article>
+        <article>
+          <div class="shot"><img src="img/inside.webp" width="1080" height="810" loading="lazy" alt="The same screen lifted off to show the code, database and services under it, with each bug traced to its cause."></div>
+          <h3>Code and architecture review</h3>
+          <p class="what">You give us access, and we look at how the system is built.</p>
+          <p class="price"><span data-price="1"></span></p>
+          <ul>
+            <li>Everything in Black box review</li>
+            <li>Back-end code review</li>
+            <li>Database optimization check</li>
+            <li>Architecture review</li>
+            <li>Basic security audit</li>
+          </ul>
+          <p class="need"><b>What we need from you</b>Access to read your code, database and architecture.</p>
+          <a class="btn line" href="#contact" data-pick="Code and architecture review">Ask about this package</a>
+        </article>
+        <article>
+          <div class="shot"><img src="img/fixed.webp" width="1080" height="810" loading="lazy" alt="The layers closed up again, with every mark now a pass."></div>
+          <h3>Review and fix</h3>
+          <p class="what">We do the full review, then fix the issues in the report.</p>
+          <p class="price"><span data-price="2"></span></p>
+          <ul>
+            <li>Everything in Code and architecture review</li>
+            <li>Fixes for the issues we report</li>
+            <li>Advanced security audit, if you want one</li>
+          </ul>
+          <p class="need"><b>What we need from you</b>Access to change your code, and someone to approve the changes.</p>
+          <a class="btn line" href="#contact" data-pick="Review and fix">Ask about this package</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="report">
+    <div class="wrap two">
+      <div>
+        <h2>A report your developers can work from</h2>
+        <p class="intro">This is the double order from the checkout above, written up the way your report would show it.</p>
+      </div>
+      <div class="sheet">
+        <div class="meta"><span>Sample finding 3</span><span>High severity</span></div>
+        <div class="body">
+          <h3>Pressing Place order twice charges the customer twice</h3>
+          <dl>
+            <dt>How to see it</dt><dd>Go to checkout and press Place order twice. The order list shows two paid orders.</dd>
+            <dt>Why it happens</dt><dd>The order service treats each request as a new order, even when the cart is the same.</dd>
+            <dt>What to change</dt><dd>Send one key with each cart, so a second payment with the same key is refused. Lock the button after the first press.</dd>
+          </dl>
+        </div>
+        <pre tabindex="0" aria-label="Suggested code change"><span class="del">- await pay(cart.card, total);</span><span class="ins">+ await pay(cart.card, total, { idempotencyKey: cart.id });</span><span>  await orders.insert(cart);</span></pre>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2><span data-fill="experience" data-todo="Years"></span> of combined experience in fintech, health tech, SaaS and AI</h2>
+      <ul class="facts">
+        <li>Tested fintech systems that serve more than 80 million users</li>
+        <li>Tested US health software used by more than 10,000 practices</li>
+        <li>Cut one product's test cycle by about 70% with parallel test runs</li>
+        <li>Trained in the OWASP Top 10 security risks and in HIPAA privacy</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap two">
+      <div class="talk">
+        <h2>Tell us what to test</h2>
+        <p>Send a link and a few lines about what worries you. We'll reply by email.</p>
+        <p>Or write to <a data-fill="email" data-todo="your email address"></a></p>
+      </div>
+      <form id="form" novalidate>
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        <div><label for="f-link">Link to your site <span>(optional)</span></label><input id="f-link" name="website" inputmode="url" autocomplete="url"></div>
+        <div><label for="f-pack">Package</label><select id="f-pack" name="package"><option>Not sure yet</option><option>Black box review</option><option>Code and architecture review</option><option>Review and fix</option></select></div>
+        <div class="full"><label for="f-msg">What should we look at?</label><textarea id="f-msg" name="message" aria-describedby="e-msg"></textarea><span class="err" id="e-msg"></span></div>
+        <div class="trap" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="botcheck" tabindex="-1" autocomplete="off"></div>
+        <div class="full"><button class="btn" id="send">Send enquiry</button></div>
+        <div class="full" id="status" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="name" data-fill="name" data-todo="Business name"></span>
+  <a href="#top">Back to top</a>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+/* Details from the block at the top of the file */
+const fill = (el, value, todo) => {
+  el.textContent = value || todo;
+  el.classList.toggle("todo", !value);
+};
+document.querySelectorAll("[data-fill]").forEach(el => fill(el, SITE[el.dataset.fill], el.dataset.todo));
+document.querySelectorAll("[data-price]").forEach(el => fill(el, SITE.prices[el.dataset.price], "Price to add"));
+if (SITE.email) document.querySelector("a[data-fill=email]").href = "mailto:" + SITE.email;
+if (SITE.name) document.title = SITE.name + ": software testing and code review";
+$("draft").hidden = !document.querySelector(".todo");
+
+/* Checkout. The bugs here are deliberate, and "Fix all four" removes them. */
+const bugs = [
+  { row: "r-total", title: "The total is $10 too high", text: "In the code, an extra 10 was left in the sum.", now: "The total adds up", hint: "" },
+  { row: "r-qty", title: "Quantity goes below zero", text: "In the database, nothing stops a negative quantity.", now: "Quantity stops at one", hint: "Try the minus button." },
+  { row: "r-place", title: "Two presses make two orders", text: "In the architecture, the order service accepts the same cart twice.", now: "One cart makes one order", hint: "Try pressing Place order twice." },
+  { row: "r-faint", title: "The returns note is too faint", text: "On the screen, contrast is 1.6 to 1. The minimum is 4.5.", now: "The returns note is readable", hint: "Try tapping the text that's hard to read." }
+];
+let found, fixed, qty, orders, id;
+const money = n => (n < 0 ? "−$" : "$") + Math.abs(n).toFixed(2);
+const log = (text, kind) => {
+  const p = document.createElement("p");
+  p.textContent = text;
+  if (kind) p.className = kind;
+  $("log").append(p);
+  while ($("log").childElementCount > 40) $("log").firstChild.remove();
+  $("log").scrollTop = 1e6;
+};
+const list = () => {
+  $("finds").replaceChildren(...bugs.map((b, i) => {
+    const li = document.createElement("li"), n = document.createElement("b"), d = document.createElement("div");
+    n.textContent = fixed ? "✓" : i + 1;
+    li.className = found.has(i) ? "found" : "";
+    if (found.has(i)) {
+      const s = document.createElement("strong");
+      s.textContent = fixed ? b.now : b.title;
+      d.append(s, fixed ? "Fixed. Try it again." : b.text);
+    } else d.textContent = b.hint;
+    li.append(n, d);
+    $(b.row).classList.toggle("on", found.has(i) && !fixed);
+    return li;
+  }));
+  $("count").textContent = fixed ? "All four fixed" : found.size === 4 ? "All four found" : found.size + " of 4 bugs found";
+  $("next").textContent = fixed ? "Start over" : found.size === 4 ? "Fix all four" : "Show all four";
+  $("next").classList.toggle("line", fixed || found.size < 4);
+  $("lab").classList.toggle("fixed", fixed);
+};
+const find = i => {
+  if (fixed || found.has(i)) return;
+  found.add(i);
+  list();
+};
+const draw = () => {
+  $("qty").textContent = String(qty).replace("-", "−");
+  $("items").textContent = money(qty * 40);
+  $("total").textContent = money(qty * 40 + (fixed ? 6 : 16));
+  $("place").disabled = fixed && orders > 0;
+  $("place").textContent = fixed && orders > 0 ? "Order placed" : "Place order";
+  $("orders").textContent = !orders ? "" : orders === 1 ? "1 order placed. Thank you." : orders + " orders placed. " + orders + " payments taken.";
+};
+const start = () => {
+  found = new Set([0]); fixed = false; qty = 1; orders = 0; id = 1041;
+  $("log").replaceChildren();
+  log("GET /checkout 200");
+  log("total: expected 46.00, got 56.00", "bad");
+  list(); draw();
+};
+$("minus").onclick = () => {
+  if (fixed && qty <= 1) return log("qty stays at 1", "good");
+  qty = Math.max(-9, qty - 1);
+  draw();
+  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2), qty < 0 ? "bad" : "");
+  if (qty < 0) find(1);
+};
+$("plus").onclick = () => {
+  qty = Math.min(9, qty + 1);
+  draw();
+  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2));
+};
+$("place").onclick = () => {
+  orders++; id++;
+  draw();
+  log("POST /orders 201, order " + id);
+  if (fixed) return log("button locked after one press", "good");
+  if (orders > 1) { log("same cart, charged again", "bad"); find(2); }
+};
+$("faint").onclick = () => {
+  if (fixed) return log("contrast 7.1, passes", "good");
+  log("contrast 1.6, minimum is 4.5", "bad");
+  find(3);
+};
+$("next").onclick = () => {
+  if (fixed) return start();
+  if (found.size < 4) { bugs.forEach((b, i) => found.add(i)); log("4 bugs found"); return list(); }
+  fixed = true; orders = 0; qty = Math.max(1, qty);
+  list(); draw();
+  ["total adds up", "qty can't go below 1", "one order for each cart", "returns note is readable"].forEach(t => log(t, "good"));
+};
+start();
+
+/* With a mouse, outline whatever is under the pointer, as browser tools do */
+if (matchMedia("(hover:hover)").matches) {
+  const app = $("app"), box = $("box");
+  app.addEventListener("pointerover", e => {
+    const t = e.target.closest("[data-el]");
+    box.hidden = !t;
+    if (!t) return;
+    const a = app.getBoundingClientRect(), r = t.getBoundingClientRect();
+    box.style.cssText = `left:${r.left - a.left}px;top:${r.top - a.top}px;width:${r.width}px;height:${r.height}px`;
+    box.firstChild.textContent = t.dataset.el + "  " + Math.round(r.width) + " × " + Math.round(r.height);
+  });
+  app.addEventListener("pointerleave", () => { box.hidden = true; });
+}
+
+/* Package buttons fill in the form */
+document.querySelectorAll("[data-pick]").forEach(a => a.addEventListener("click", () => { $("f-pack").value = a.dataset.pick; $("f-pack").dispatchEvent(new Event("input", { bubbles: true })); }));
+
+/* Enquiry form. No back end: Web3Forms emails it, or the visitor's own email app does. */
+const form = $("form"), status = $("status");
+const check = (id, err, bad) => {
+  $(err).textContent = bad;
+  $(id).setAttribute("aria-invalid", bad ? "true" : "false");
+  return !bad;
+};
+const valid = () => {
+  const ok = [
+    check("f-name", "e-name", $("f-name").value.trim() ? "" : "Enter your name."),
+    check("f-email", "e-email", /^\S+@\S+\.\S+$/.test($("f-email").value.trim()) ? "" : "Enter an email address, like name@company.com."),
+    check("f-msg", "e-msg", $("f-msg").value.trim() ? "" : "Tell us in a line or two what to look at.")
+  ];
+  if (ok.includes(false)) form.querySelector("[aria-invalid=true]").focus();
+  return !ok.includes(false);
+};
+const failed = () => {
+  status.textContent = "Your enquiry didn't go through, and your text is still here. Try again" + (SITE.email ? ", or write to " + SITE.email + "." : " in a minute.");
+};
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  status.textContent = "";
+  if (!valid()) return;
+  const v = id => $(id).value.trim();
+
+  if (SITE.web3formsKey) {
+    const data = new FormData(form);
+    if (!v("f-trap")) data.delete("botcheck");
+    data.append("access_key", SITE.web3formsKey);
+    data.append("subject", "Website enquiry: " + v("f-pack"));
+    $("send").disabled = true;
+    $("send").textContent = "Sending";
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: data, headers: { Accept: "application/json" } });
+      const out = await res.json();
+      if (res.ok && out.success) {
+        form.reset();
+        status.textContent = "Enquiry sent. We'll reply by email.";
+      } else failed();
+    } catch { failed(); }
+    $("send").disabled = false;
+    $("send").textContent = "Send enquiry";
+    return;
+  }
+
+  if (SITE.email) {
+    const body = `Name: ${v("f-name")}\nEmail: ${v("f-email")}\nSite: ${v("f-link") || "not given"}\nPackage: ${v("f-pack")}\n\n${v("f-msg")}`;
+    const text = document.createElement("pre"), copy = document.createElement("button");
+    text.textContent = body;
+    copy.type = "button"; copy.className = "btn line"; copy.textContent = "Copy message";
+    copy.onclick = () => navigator.clipboard.writeText(body).then(() => { copy.textContent = "Copied"; }, () => getSelection().selectAllChildren(text));
+    status.replaceChildren("Your email app should open with this message, ready to send. If it doesn't, copy it and send it to " + SITE.email + ".", text, copy);
+    location.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Website enquiry: " + v("f-pack")) + "&body=" + encodeURIComponent(body);
+    return;
+  }
+
+  status.textContent = "This page is a draft and the form isn't connected yet, so nothing was sent.";
+});
+}
+</script>
+</body>
+</html>

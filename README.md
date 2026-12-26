@@ -1,0 +1,19 @@
+# Software review landing page
+
+A static page: `index.html` and the pictures in `img/`. There is no build step and no back end.
+
+## Before it goes public
+
+Fill in the `SITE` block at the top of `index.html`:
+
+- `name`: business name
+- `email`: contact address
+- `prices`: one for each package
+- `experience`: check the wording
+- `web3formsKey`: from web3forms.com, so the form can email enquiries
+
+Anything left empty shows on the page as dashed gold text.
+
+## See it locally
+
+Open `index.html` in a browser.
