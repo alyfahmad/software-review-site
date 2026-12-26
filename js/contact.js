@@ -1,4 +1,4 @@
-/* The enquiry form. FormSubmit emails each enquiry, so there is no back end.
+/* The enquiry form. Web3Forms emails each enquiry, so there is no back end.
    If sending fails, the visitor can email the same message instead. */
 {
 const $ = id => document.getElementById(id);
@@ -28,7 +28,7 @@ const valid = () => {
   return !ok.includes(false);
 };
 
-const failed = () => {
+const failed = why => {
   const to = form.dataset.email;
   const body = `Name: ${value("name")}\nEmail: ${value("email")}\nSite: ${value("link") || "not given"}\nPackage: ${value("pack")}\n\n${value("msg")}`;
   const text = document.createElement("pre"), acts = document.createElement("div"), mail = document.createElement("a"), copy = document.createElement("button");
@@ -41,7 +41,7 @@ const failed = () => {
   copy.onclick = () => navigator.clipboard.writeText(body).then(() => { copy.textContent = "Copied"; }, () => getSelection().selectAllChildren(text));
   acts.className = "acts";
   acts.append(mail, copy);
-  status.replaceChildren("We couldn't confirm that your enquiry was sent. Your text is still here. You can try again, or email it to " + to + ".", acts, text);
+  status.replaceChildren(why + " " + to + ".", acts, text);
 };
 
 form.addEventListener("submit", async e => {
@@ -49,19 +49,26 @@ form.addEventListener("submit", async e => {
   if (send.disabled) return;
   status.textContent = "";
   if (!valid()) return;
+  const sent = () => {
+    form.reset();
+    status.textContent = "Enquiry sent. We'll reply by email.";
+  };
+  if (value("trap")) return sent(); // Only a bot fills in the hidden box
+  if (!window.FORM_KEY) return failed("Your message is ready. Please email it to");
   const data = new FormData(form);
-  data.set("_subject", "New Faultmark enquiry: " + value("pack"));
-  data.set("_url", location.href.split(/[?#]/)[0]);
+  data.delete("leave_empty");
+  data.set("access_key", window.FORM_KEY.trim());
+  data.set("from_name", "Faultmark website");
+  data.set("subject", "New Faultmark enquiry: " + value("pack"));
   send.disabled = true;
   send.textContent = "Sending";
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
   try {
-    const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body: data, headers: { Accept: "application/json" }, signal: stop.signal });
+    const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: stop.signal });
     const out = await res.json();
     if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
-    form.reset();
-    status.textContent = "Enquiry sent. We'll reply by email.";
-  } catch { failed(); }
+    sent();
+  } catch { failed("We couldn't confirm that your enquiry was sent. Your text is still here. You can try again, or email it to"); }
   clearTimeout(timer);
   send.disabled = false;
   send.textContent = "Send enquiry";
