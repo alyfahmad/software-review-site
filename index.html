@@ -704,12 +704,19 @@ $("faint").onclick = () => {
   log("contrast 1.6, minimum is 4.5", "bad");
   find(3);
 };
+/* On a phone the button sits under the stack, so bring the stack back into view */
+const show = () => {
+  const r = stage.getBoundingClientRect(), off = r.top < 0 || r.bottom > innerHeight + 120;
+  if (off) scrollTo({ top: scrollY + r.top - Math.max(16, (innerHeight - r.height - 120) / 2), behavior: still ? "auto" : "smooth" });
+  return off;
+};
 $("next").onclick = () => {
+  const moved = show();
   if (fixed) return start();
   if (found.size < 4) { bugs.forEach((b, i) => found.add(i)); log("4 bugs found"); list(); return lift(); }
   fixed = true; orders = 0; qty = Math.max(1, qty);
   list(); draw(); lift(); say("Each cause is fixed at its own layer.");
-  timer = setTimeout(fold, still ? 0 : 3200);
+  timer = setTimeout(fold, still ? 0 : moved ? 4200 : 3200);
   ["total adds up", "qty can't go below 1", "one order for each cart", "returns note is readable"].forEach(t => log(t, "good"));
 };
 start();
