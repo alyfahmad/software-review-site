@@ -7,7 +7,7 @@ A static page: `index.html` and the pictures in `img/`. There is no build step a
 Fill in the `SITE` block at the top of `index.html`:
 
 - `name`: business name (set)
-- `email`: contact address
+- `email`: contact address (set, for now)
 - `prices`: one for each package, with test automation last
 - `experience`: combined years of experience (set)
 - `web3formsKey`: from web3forms.com, so the form can email enquiries
