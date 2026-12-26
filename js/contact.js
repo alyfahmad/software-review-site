@@ -55,16 +55,13 @@ form.addEventListener("submit", async e => {
   };
   if (value("trap")) return sent(); // Only a bot fills in the hidden box
   if (!window.FORM_KEY) return failed("Your message is ready. Please email it to");
-  const data = new FormData(form);
-  data.delete("leave_empty");
-  data.set("access_key", window.FORM_KEY.trim());
-  data.set("from_name", "Faultmark website");
-  data.set("subject", "New Faultmark enquiry: " + value("pack"));
+  const { leave_empty, ...fields } = Object.fromEntries(new FormData(form));
+  const body = JSON.stringify({ ...fields, access_key: window.FORM_KEY.trim(), from_name: "Faultmark website", subject: "New Faultmark enquiry: " + value("pack") });
   send.disabled = true;
   send.textContent = "Sending";
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
   try {
-    const res = await fetch(form.action, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: stop.signal });
+    const res = await fetch(form.action, { method: "POST", body, headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: stop.signal });
     const out = await res.json();
     if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
     sent();
