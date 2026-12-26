@@ -172,9 +172,8 @@ $("next").onclick = () => {
 };
 start();
 
-/* Opening move: the stack starts apart, then closes into the checkout.
-   On a phone it starts closed, so the first screen stays calm. */
-if (!still && !matchMedia("(max-width:699px)").matches) {
+/* Opening move: the stack starts apart, then closes into the checkout */
+if (!still) {
   lift(0);
   new IntersectionObserver(([e], o) => {
     if (!e.isIntersecting) return;
