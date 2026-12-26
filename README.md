@@ -1,4 +1,4 @@
-# Software review landing page
+# Faultmark landing page
 
 A static page: `index.html` and the pictures in `img/`. There is no build step and no back end.
 
@@ -6,7 +6,7 @@ A static page: `index.html` and the pictures in `img/`. There is no build step a
 
 Fill in the `SITE` block at the top of `index.html`:
 
-- `name`: business name
+- `name`: business name (set)
 - `email`: contact address
 - `prices`: one for each package, with test automation last
 - `experience`: check the wording
