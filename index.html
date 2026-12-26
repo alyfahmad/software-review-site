@@ -64,8 +64,34 @@ nav a:hover{color:var(--gold)}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
 /* The checkout and its inspector */
-.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid rgba(220,240,238,.22);border-radius:16px;overflow:hidden;background:var(--raised);box-shadow:0 50px 100px -40px #000}
+.lab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0 clamp(24px,3vw,48px);align-items:start}
+/* The checkout is the top sheet of a real 3D stack. .open lifts the sheets apart. */
+.stage{position:relative;perspective:1900px;-webkit-user-select:none;user-select:none}
+.stack{position:relative;transform-style:preserve-3d;transform:translate3d(0,var(--up,0px),0) scale(var(--s,1)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotateZ(var(--rz,0deg));transition:transform .9s var(--ease)}
+.stack.live{transition-duration:.12s}
+.sheet3{border:1px solid rgba(220,240,238,.2);border-radius:16px;overflow:hidden}
 .app{position:relative;display:flex;flex-direction:column;background:#f5f7f6;color:#10201f;color-scheme:light}
+.deep{position:absolute;inset:0;background:linear-gradient(150deg,#1b3537,#0c1d1f 70%);transform:translate3d(0,calc(var(--k)*9px),calc(var(--k)*-14px));transition:transform .9s var(--ease),opacity .6s var(--ease);font:400 20px/1.7 var(--mono);color:#6f8c89}
+.open .deep{background:linear-gradient(150deg,rgba(32,64,66,.86),rgba(12,29,31,.8) 70%)}
+.open .deep.dim{opacity:.22}
+.open .deep{transform:translate3d(0,0,calc(var(--k)*var(--g,160px)*-1))}
+.deep>b{position:absolute;right:22px;bottom:14px;font-weight:500;font-size:24px;color:#c3d0ce}
+.deep pre,.deep table{margin:0;padding:26px 24px;font:inherit}
+.deep table{width:100%;border-spacing:0;padding:16px 0}
+.deep td{padding:7px 24px;border-bottom:1px solid var(--hair)}
+.deep svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#4d6b69;stroke-width:2}
+.fault{position:absolute;left:14px;right:14px;top:var(--y);height:54px;margin-top:-27px;display:flex;align-items:center;padding-inline:16px;border:2px solid #4d6b69;border-radius:10px;background:#132b2d;color:#c3d0ce;font-size:23px;white-space:pre;transition:color .4s var(--ease) var(--d,0s),border-color .4s var(--ease) var(--d,0s),background-color .4s var(--ease) var(--d,0s),box-shadow .4s var(--ease) var(--d,0s)}
+.fault.hit{border-color:var(--bug);background:#4a1c15;color:#ffd9cf;box-shadow:0 0 60px rgba(255,90,60,.55)}
+.fixed .fault{border-color:var(--gold);background:#3a3320;color:#ffe9c4;box-shadow:0 0 46px rgba(227,189,130,.4)}
+.beam{position:absolute;left:var(--x);top:var(--y);width:6px;height:calc(var(--k)*var(--g,160px));margin-left:-3px;transform-origin:50% 0;background:linear-gradient(#ff5b3d,#ffb09c);box-shadow:0 0 22px 3px rgba(255,91,61,.75);opacity:0;pointer-events:none;transform:rotateX(-90deg) rotateY(var(--turn)) scaleY(0);transition:transform .2s var(--ease),opacity .2s}
+.open .beam.hit{opacity:1;transform:rotateX(-90deg) rotateY(var(--turn)) scaleY(1);transition:transform .6s var(--ease) calc(.55s + var(--d,0s)),opacity .1s linear calc(.55s + var(--d,0s)),background .4s,box-shadow .4s}
+.fixed .beam{background:linear-gradient(#e3bd82,#fff0d6);box-shadow:0 0 22px 3px rgba(227,189,130,.7)}
+.under{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;margin-top:44px}
+.under p{font-size:16px;line-height:1.45;color:#c3d0ce}
+.under .btn{flex:none;gap:10px;min-height:46px;padding:8px 18px}
+.under .i{width:20px;height:20px}
+.open .stage{cursor:grab;touch-action:pan-y}
+.open .stage:active{cursor:grabbing}
 .bar{display:flex;align-items:center;gap:7px;padding:12px 18px;background:#e4e9e7;font:400 14px/1.4 var(--mono);color:#475755}
 .bar i{width:11px;height:11px;border-radius:50%;background:#b9c4c1}
 .bar span{margin-left:12px}
@@ -96,7 +122,7 @@ nav a:hover{color:var(--gold)}
 #box{position:absolute;border:1px solid #0b7f86;background:rgba(11,127,134,.10);pointer-events:none;z-index:2}
 #box b{position:absolute;left:-1px;bottom:100%;padding:2px 7px;background:#0a5c61;color:#fff;font:400 13px/1.5 var(--mono);white-space:pre}
 
-.side{display:flex;flex-direction:column}
+.side{display:flex;flex-direction:column;border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--raised)}
 .finds{flex:1;display:flex;flex-direction:column;padding:22px 26px 20px}
 .finds h3{font-variant-numeric:tabular-nums;margin-bottom:12px}
 .finds ol{flex:1}
@@ -193,7 +219,7 @@ footer a{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:va
 footer a:hover{color:var(--gold)}
 footer a .i{width:18px;height:18px}
 
-@media(min-width:1101px){.lab{min-height:570px}}
+@media(min-width:1101px){.app{min-height:560px}.side{min-height:560px}}
 @media(max-width:1100px){
   .shop{grid-template-columns:minmax(0,1fr)}
   .shop>img{height:210px;object-position:50% 14%}
@@ -213,7 +239,12 @@ footer a .i{width:18px;height:18px}
   .lead,.intro{font-size:17px;line-height:1.55}
   .acts{gap:12px;margin-top:24px}
   .acts .btn{flex:1 1 auto;padding-inline:12px}
-  .lab{grid-template-columns:minmax(0,1fr)}
+  .lab{grid-template-columns:minmax(0,1fr);gap:28px}
+  .deep{font-size:18px}
+  .under{margin-top:40px;gap:12px}
+  .under p{font-size:15px}
+  .under .btn{padding-inline:14px}
+  .trace figure{display:none}
   .bar{padding:10px 16px;font-size:13px}
   .shop>img{display:none}
   .item img{display:block;width:44px;height:44px;border-radius:8px;object-fit:cover;object-position:50% 20%}
@@ -256,6 +287,7 @@ footer a .i{width:18px;height:18px}
   <symbol id="i-parts" viewBox="0 0 24 24"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></symbol>
   <symbol id="i-safe" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-loop" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2.5 2.5 7.5 12 12.5l9.5-5z"/><path d="m2.5 12 9.5 5 9.5-5"/><path d="m2.5 16.5 9.5 5 9.5-5"/></symbol>
   <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
   <symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
@@ -285,7 +317,32 @@ footer a .i{width:18px;height:18px}
   </div>
 
   <div class="lab" id="lab">
-    <div class="app" id="app" role="group" aria-label="Sample checkout with four planted bugs">
+    <div>
+    <div class="stage" id="stage"><div class="stack" id="stack">
+    <div class="deep sheet3" aria-hidden="true" style="--k:3">
+      <svg id="wires"></svg>
+      <div class="fault" id="f-2"></div><b>Architecture</b>
+    </div>
+    <div class="deep sheet3" aria-hidden="true" style="--k:2">
+      <table><tr><td>id</td><td>item</td><td>qty</td></tr><tr><td>1041</td><td>desk lamp</td><td>1</td></tr><tr><td>1042</td><td>wall lamp</td><td>2</td></tr><tr><td>1043</td><td>desk lamp</td><td>1</td></tr><tr><td>1044</td><td>side table</td><td>1</td></tr><tr><td>1045</td><td>floor lamp</td><td>1</td></tr><tr><td>1046</td><td>wall lamp</td><td>3</td></tr></table>
+      <div class="fault" id="f-1"></div><b>Database</b>
+    </div>
+    <div class="deep sheet3" aria-hidden="true" style="--k:1">
+      <pre>const cart = await
+  load(session.id);
+let items = 0;
+for (const i of cart)
+  items += i.price
+    * i.qty;
+const delivery = 6;
+
+
+render({ items,
+  delivery, total });
+form.onsubmit = pay;</pre>
+      <div class="fault" id="f-0"></div><b>Code</b>
+    </div>
+    <div class="app sheet3" id="app" role="group" aria-label="Sample checkout with four planted bugs">
       <div class="bar"><i></i><i></i><i></i><span>shop.example/checkout</span></div>
       <div class="shop">
         <img src="img/lamp.webp" width="900" height="900" alt="A desk lamp with a dark metal shade and a brass stem." data-el="img.product">
@@ -302,6 +359,15 @@ footer a .i{width:18px;height:18px}
         </div>
       </div>
       <div id="box" hidden><b></b></div>
+    </div>
+    <i class="beam" data-i="0" style="--k:1;--turn:0deg"></i><i class="beam" data-i="0" style="--k:1;--turn:90deg"></i>
+    <i class="beam" data-i="1" style="--k:2;--turn:0deg"></i><i class="beam" data-i="1" style="--k:2;--turn:90deg"></i>
+    <i class="beam" data-i="2" style="--k:3;--turn:0deg"></i><i class="beam" data-i="2" style="--k:3;--turn:90deg"></i>
+    </div></div>
+    <div class="under">
+      <p id="say" aria-live="polite"></p>
+      <button type="button" class="btn line" id="view"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg><span></span></button>
+    </div>
     </div>
     <div class="side">
       <div class="finds">
@@ -378,7 +444,7 @@ footer a .i{width:18px;height:18px}
         </article>
         <article>
           <div class="head">
-            <svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 33 50 43 28 53 6 43z"/><path d="M28 23 50 33 28 43 6 33z"/><path d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/><circle class="tag" cx="45" cy="45" r="10"/><path class="sign" d="M49.5 44a5 5 0 0 0-9-1.500m0-2.500v2.700h2.700M40.500 46a5 5 0 0 0 9 1.500m0 2.500v-2.700h-2.700"/></svg>
+            <svg class="depth" viewBox="0 0 56 56" aria-hidden="true"><path d="M28 33 50 43 28 53 6 43z"/><path d="M28 23 50 33 28 43 6 33z"/><path d="M28 13 50 23 28 33 6 23z"/><path class="on" d="M28 3 50 13 28 23 6 13z"/><circle class="tag" cx="45" cy="45" r="10"/><path class="sign" d="M49.5 44a5 5 0 0 0-9-1.500m0-2.5v2.700h2.700M40.500 46a5 5 0 0 0 9 1.500m0 2.5v-2.700h-2.700"/></svg>
             <div><h3>Test automation</h3><p class="what">We write automated tests for the parts your customers rely on, so a fixed bug can't come back unnoticed. Add it to any package, or take it on its own.</p><p class="price" data-price="3"></p></div>
           </div>
           <ul>
@@ -525,7 +591,80 @@ const find = i => {
   if (fixed || found.has(i)) return;
   found.add(i);
   list();
+  lift(i);
 };
+
+/* The 3D stack. lift() takes the sheets apart, fold() closes them again. */
+const stage = $("stage"), stack = $("stack"), app = $("app");
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const parts = [["total = items + 6 + 10", "total = items + 6"], ["1047  desk lamp   -1", "CHECK (qty >= 1)"], ["Orders: same cart, x2", "Orders: 1 per cart"]];
+let open = false, turn, base = 57, timer, dragged = false;
+const place = el => { let x = 0, y = 0; for (let n = el; n && n !== app; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+const pose = () => {
+  const W = app.offsetWidth, H = app.offsetHeight, css = (k, v) => stack.style.setProperty(k, v);
+  if (!open) { css("--up", "0px"); css("--s", 1); css("--rx", "0deg"); css("--ry", "0deg"); css("--rz", "0deg"); return; }
+  const rad = Math.PI / 180, a = turn.x * rad, z = 38 * rad;
+  const wide = W * Math.cos(z) + H * Math.sin(z), tall = (W * Math.sin(z) + H * Math.cos(z)) * Math.cos(base * rad);
+  const s = Math.min(.66, W * .97 / wide), drop = Math.max(0, H * (base > 60 ? 1.1 : 1.04) - tall * s), g = Math.min(drop / (3 * Math.sin(base * rad) * s), 320);
+  css("--g", g + "px"); css("--s", s); css("--up", -1.5 * g * Math.sin(a) * s + "px");
+  css("--rx", turn.x + "deg"); css("--ry", "0deg"); css("--rz", turn.z + "deg");
+};
+const mark = () => {
+  const W = app.offsetWidth, H = app.offsetHeight;
+  [["total", .5], ["minus", .5], ["place", .5]].forEach(([el, f], i) => {
+    const q = place($(el)), row = place($(bugs[i].row)), y = row.y + row.h / 2 + "px", x = q.x + q.w * f + "px";
+    $("f-" + i).style.setProperty("--y", y);
+    $("f-" + i).textContent = parts[i][fixed ? 1 : 0];
+    $("f-" + i).classList.toggle("hit", found.has(i));
+    document.querySelectorAll(`.beam[data-i="${i}"]`).forEach(b => { b.style.setProperty("--x", x); b.style.setProperty("--y", y); b.classList.toggle("hit", found.has(i)); });
+  });
+  const c = place($("r-place")).y + 40, box = (x, y, w, t) => `<rect x="${x}" y="${y}" width="${w}" height="50" rx="10"/><text x="${x + w / 2}" y="${y + 32}" text-anchor="middle" stroke="none" fill="#9db0ae">${t}</text>`;
+  $("wires").innerHTML = `<path d="M${W * .5} 80V${c}M${W * .5} ${c * .5}H${W * .24}V${c * .72}M${W * .5} ${c * .5}H${W * .76}V${c * .72}"/>` + box(W * .5 - 75, 36, 150, "Checkout") + box(W * .24 - 62, c * .5 + 34, 124, "Email") + box(W * .76 - 62, c * .5 + 34, 124, "Cache");
+};
+const say = text => {
+  $("say").textContent = text || (fixed ? "All fixed. Try to break it again." : found.size === 4 ? "That's all four." : `${4 - found.size} bugs left. Tap around to find ${found.size === 3 ? "it" : "them"}.`.replace("1 bugs", "1 bug"));
+  $("view").lastElementChild.textContent = !open ? "See inside" : fixed || found.size === 4 ? "Close it" : "Keep looking";
+};
+const lift = i => {
+  clearTimeout(timer);
+  open = true;
+  base = app.offsetWidth > app.offsetHeight ? 65 : 57;
+  turn = { x: base, z: -38 };
+  $("lab").classList.add("open");
+  stack.classList.remove("live");
+  if (app.contains(document.activeElement)) $("view").focus({ preventScroll: true });
+  app.inert = true;
+  $("box").hidden = true;
+  document.querySelectorAll(".deep").forEach(d => { const k = +d.style.getPropertyValue("--k"); d.classList.toggle("dim", i < 3 && !fixed && k !== i + 1); });
+  mark(); pose();
+  say(i === undefined ? "Drag to turn it. Each beam runs from a bug to its cause." : bugs[i].text);
+};
+const fold = () => {
+  clearTimeout(timer);
+  open = false;
+  $("lab").classList.remove("open");
+  stack.classList.remove("live");
+  app.inert = false;
+  pose(); say();
+};
+$("view").onclick = () => open ? fold() : lift();
+stage.addEventListener("pointerdown", e => {
+  dragged = false;
+  if (!open) return;
+  clearTimeout(timer);
+  const x = e.clientX, y = e.clientY, from = { ...turn };
+  const move = m => {
+    if (Math.abs(m.clientX - x) + Math.abs(m.clientY - y) > 6) dragged = true;
+    if (!dragged) return;
+    stack.classList.add("live");
+    turn = { x: Math.max(30, Math.min(78, from.x - (m.pointerType === "touch" ? 0 : (m.clientY - y) * .15))), z: Math.max(-80, Math.min(10, from.z - (m.clientX - x) * .25)) };
+    pose();
+  };
+  const end = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end); };
+  addEventListener("pointermove", move); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+});
+stage.addEventListener("click", e => { if (open && !dragged && !app.contains(e.target)) fold(); });
+addEventListener("resize", () => { mark(); pose(); });
 const draw = () => {
   $("qty").textContent = String(qty).replace("-", "−");
   $("items").textContent = money(qty * 40);
@@ -539,7 +678,7 @@ const start = () => {
   $("log").replaceChildren();
   log("GET /checkout 200");
   log("total: expected 46.00, got 56.00", "bad");
-  list(); draw();
+  list(); draw(); mark(); fold();
 };
 $("minus").onclick = () => {
   if (fixed && qty <= 1) return log("qty stays at 1", "good");
@@ -567,25 +706,44 @@ $("faint").onclick = () => {
 };
 $("next").onclick = () => {
   if (fixed) return start();
-  if (found.size < 4) { bugs.forEach((b, i) => found.add(i)); log("4 bugs found"); return list(); }
+  if (found.size < 4) { bugs.forEach((b, i) => found.add(i)); log("4 bugs found"); list(); return lift(); }
   fixed = true; orders = 0; qty = Math.max(1, qty);
-  list(); draw();
+  list(); draw(); lift(); say("Each cause is fixed at its own layer.");
+  timer = setTimeout(fold, still ? 0 : 3200);
   ["total adds up", "qty can't go below 1", "one order for each cart", "returns note is readable"].forEach(t => log(t, "good"));
 };
 start();
 
-/* With a mouse, outline whatever is under the pointer, as browser tools do */
+/* Opening move: the stack starts apart, then closes into the checkout */
+if (!still) {
+  lift(0);
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    if (open) timer = setTimeout(fold, 3000);
+  }, { threshold: .45 }).observe(stage);
+}
+document.fonts?.ready.then(() => { mark(); pose(); });
+
+/* With a mouse, the checkout leans toward the pointer and shows what is under it, as browser tools do */
 if (matchMedia("(hover:hover)").matches) {
-  const app = $("app"), box = $("box");
+  const box = $("box");
+  stage.addEventListener("pointermove", e => {
+    if (open || still) return;
+    const r = stage.getBoundingClientRect();
+    stack.classList.add("live");
+    stack.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 9 + "deg");
+    stack.style.setProperty("--rx", ((e.clientY - r.top) / r.height - .5) * -7 + "deg");
+  });
   app.addEventListener("pointerover", e => {
     const t = e.target.closest("[data-el]");
-    box.hidden = !t;
-    if (!t) return;
-    const a = app.getBoundingClientRect(), r = t.getBoundingClientRect();
-    box.style.cssText = `left:${r.left - a.left}px;top:${r.top - a.top}px;width:${r.width}px;height:${r.height}px`;
-    box.firstChild.textContent = t.dataset.el + "  " + Math.round(r.width) + " × " + Math.round(r.height);
+    box.hidden = !t || open;
+    if (box.hidden) return;
+    const q = place(t);
+    box.style.cssText = `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
+    box.firstChild.textContent = t.dataset.el + "  " + q.w + " × " + q.h;
   });
-  app.addEventListener("pointerleave", () => { box.hidden = true; });
+  stage.addEventListener("pointerleave", () => { box.hidden = true; if (!open) { stack.classList.remove("live"); pose(); } });
 }
 
 /* Package buttons fill in the form */
