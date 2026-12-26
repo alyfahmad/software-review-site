@@ -9,7 +9,7 @@ Fill in the `SITE` block at the top of `index.html`:
 - `name`: business name (set)
 - `email`: contact address
 - `prices`: one for each package, with test automation last
-- `experience`: check the wording
+- `experience`: combined years of experience (set)
 - `web3formsKey`: from web3forms.com, so the form can email enquiries
 
 Anything left empty stays off the page until you fill it in.

@@ -16,7 +16,7 @@
 const SITE = {
   name: "Faultmark",               // Business name
   email: "",              // Address clients can write to
-  experience: "13 years", // Both resumes added together, January 2020 and November 2020 to now
+  experience: "13 years", // Combined experience in software
   prices: ["", "", "", ""], // Black box review, Code and architecture review, Review and fix,
                           // Test automation. For example "From $500", or "Priced per project"
   web3formsKey: ""        // Free key from web3forms.com. Enquiries then arrive by email.
@@ -185,16 +185,17 @@ nav a:hover{color:var(--gold)}
 .sheet .del{background:rgba(255,122,95,.13);color:#ff9d88}
 .sheet .ins{background:rgba(227,189,130,.13);color:#f0d3a6}
 
-/* About us */
-#team h2{max-width:18em}
-#team .intro{max-width:36em}
-.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px);margin-top:clamp(40px,4.6vw,72px)}
-.team article{padding-top:22px;border-top:1px solid var(--gold)}
-.team h3{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.018em;line-height:1.2}
-.team p{margin-block:4px 20px;color:var(--soft)}
-.team ul{display:grid;gap:12px}
-.team li{position:relative;padding-left:20px;line-height:1.5}
-.team li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+/* Expertise */
+#expertise h2{max-width:15em}
+#expertise .intro{max-width:36em}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,3.6vw,56px) clamp(32px,6vw,96px);margin-top:clamp(36px,4.2vw,64px)}
+.fields article{padding-top:22px;border-top:1px solid var(--gold)}
+.fields h3{font-size:clamp(23px,2.1vw,30px);letter-spacing:-.018em;line-height:1.2}
+.fields p{margin-top:12px;max-width:34em;color:#c3d0ce}
+.kit{margin-top:clamp(40px,4.6vw,72px);padding:clamp(20px,2.6vw,36px);border:1px solid var(--hair);border-radius:16px;background:var(--raised)}
+.kit dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,3.4vw,52px);margin-top:20px}
+.kit dt{font-weight:500;color:var(--gold)}
+.kit dd{margin-top:4px;color:#c3d0ce;line-height:1.5}
 
 /* Contact */
 #contact{border-top:1px solid var(--hair)}
@@ -225,7 +226,8 @@ footer a .i{width:18px;height:18px}
   .shop>img{height:210px;object-position:50% 14%}
 }
 @media(max-width:899px){
-  .hero,.two,.trace,.packs,.team{grid-template-columns:minmax(0,1fr)}
+  .kit dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero,.two,.trace,.packs{grid-template-columns:minmax(0,1fr)}
   .trace{grid-template-rows:none;gap:20px}
   .trace h2,.trace figure,.svc{grid-column:1;grid-row:auto}
   .trace figure{margin:0 calc(var(--pad)*-1)}
@@ -265,7 +267,10 @@ footer a .i{width:18px;height:18px}
   .packs .what{margin-top:14px}
   .packs ul{margin-block:20px}
   .depth{width:48px;height:48px;margin-left:-4px}
-  .team{gap:36px}
+  .fields{grid-template-columns:minmax(0,1fr);gap:28px}
+  .fields article{padding-top:18px}
+  .fields p{margin-top:8px}
+  .kit dl{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:16px}
   form,.sheet dl{grid-template-columns:minmax(0,1fr)}
   form{gap:20px}
   .sheet dl{gap:4px;margin-top:20px}
@@ -300,7 +305,7 @@ footer a .i{width:18px;height:18px}
     <nav aria-label="Main">
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
-      <a href="#team">About us</a>
+      <a href="#expertise">Expertise</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -481,33 +486,38 @@ form.onsubmit = pay;</pre>
     </div>
   </section>
 
-  <section id="team">
+  <section id="expertise">
     <div class="wrap">
-      <h2>Two test engineers with <span data-fill="experience"></span> of combined experience</h2>
-      <p class="intro">Our background is in fintech, health tech, SaaS and AI.</p>
-      <div class="team">
+      <h2>We build software too, so we know where it breaks</h2>
+      <p class="intro">Faultmark brings together <span data-fill="experience"></span> of combined experience in testing and development.</p>
+      <div class="fields">
         <article>
-          <h3>Alif Ahmad</h3>
-          <p>Software development engineer in test</p>
-          <ul>
-            <li>Led and mentored a team of four test engineers on US health software</li>
-            <li>Built a test framework that saves over 250 hours of manual testing a year</li>
-            <li>Cut another product's test cycle by about 70% with parallel test runs</li>
-            <li>Works in Python, Java, C# and TypeScript</li>
-            <li>Trained in the OWASP Top 10 security risks and in HIPAA privacy</li>
-          </ul>
+          <h3>Payments and fintech</h3>
+          <p>We've tested payment apps used by millions of people, from login and transfers to commissions and merchant payments. When something fails live, we trace it through the logs.</p>
         </article>
         <article>
-          <h3>Maruf Monem</h3>
-          <p>Senior quality assurance engineer</p>
-          <ul>
-            <li>Tests fintech apps and platforms used by millions of people</li>
-            <li>Has taken more than 20 major mobile app releases through testing</li>
-            <li>Builds mobile and browser test automation with Appium and Selenium</li>
-            <li>Finds the cause of live incidents from logs and monitoring</li>
-            <li>AWS Certified Cloud Practitioner, with a master's in computer science</li>
-          </ul>
+          <h3>AI and voice agents</h3>
+          <p>We build AI phone agents that book appointments and take intake calls. So we test for the misheard date, the caller who changes their mind and the handover that never connects.</p>
         </article>
+        <article>
+          <h3>Health software</h3>
+          <p>We've built patient visit screens, AI summaries of clinical notes, and tools that match insurance payments. We know billing and medical record integrations, and have HIPAA privacy training on the team.</p>
+        </article>
+        <article>
+          <h3>Web, mobile and SaaS</h3>
+          <p>We've taken more than 20 major app releases through testing and cut one product's test cycle by about 70%. Tests we built save over 250 hours of manual work a year.</p>
+        </article>
+      </div>
+      <div class="kit">
+        <h3>What we work with</h3>
+        <dl>
+          <div><dt>Test automation</dt><dd>Playwright, Cypress, Selenium, Appium, Nightwatch, Robot Framework</dd></div>
+          <div><dt>Code</dt><dd>.NET, C#, React, TypeScript, Python, Java</dd></div>
+          <div><dt>APIs and load</dt><dd>Postman, Charles Proxy, JMeter</dd></div>
+          <div><dt>Data</dt><dd>SQL Server, MySQL, Azure Data Factory, Azure Synapse, Power BI</dd></div>
+          <div><dt>AI voice</dt><dd>Bland AI, LiveKit, Twilio</dd></div>
+          <div><dt>Cloud and security</dt><dd>AWS and Azure certificates and OWASP Top 10 security training on the team</dd></div>
+        </dl>
       </div>
     </div>
   </section>
