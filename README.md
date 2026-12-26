@@ -8,7 +8,7 @@ Fill in the `SITE` block at the top of `index.html`:
 
 - `name`: business name
 - `email`: contact address
-- `prices`: one for each package
+- `prices`: one for each package, with test automation last
 - `experience`: check the wording
 - `web3formsKey`: from web3forms.com, so the form can email enquiries
 

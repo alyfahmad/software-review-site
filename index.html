@@ -18,8 +18,8 @@ const SITE = {
   name: "",               // Business name
   email: "",              // Address clients can write to
   experience: "13 years", // Both resumes added together, January 2020 and November 2020 to now
-  prices: ["", "", ""],   // Black box review, Code and architecture review, Review and fix.
-                          // For example "From $500", or "Priced per project"
+  prices: ["", "", "", ""], // Black box review, Code and architecture review, Review and fix,
+                          // Test automation. For example "From $500", or "Priced per project"
   web3formsKey: ""        // Free key from web3forms.com. Enquiries then arrive by email.
 };
 </script>
@@ -130,6 +130,15 @@ nav a:hover{color:var(--gold)}
 .packs .need b{display:block;font-weight:500;color:var(--ink)}
 .packs .btn{justify-self:start;align-self:end}
 
+.auto{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:24px clamp(32px,5vw,80px);align-items:center;margin-top:clamp(56px,6vw,96px);padding-top:clamp(32px,4vw,56px);border-top:1px solid var(--hair)}
+.auto img{display:block;width:100%;height:auto;-webkit-mask-image:radial-gradient(closest-side,#000 84%,transparent);mask-image:radial-gradient(closest-side,#000 84%,transparent)}
+.auto h3{font-size:clamp(27px,2.5vw,38px);letter-spacing:-.03em;line-height:1.1}
+.auto .what{margin-top:12px;color:var(--soft);max-width:34em}
+.auto .price{margin-block:20px;font-size:22px;font-weight:500;letter-spacing:-.015em}
+.auto li{padding-block:11px;border-top:1px solid var(--hair)}
+.auto .need{padding-block:16px 26px;border-top:1px solid var(--gold);color:var(--soft)}
+.auto .need b{display:block;font-weight:500;color:var(--ink)}
+
 /* Report */
 #report{background:var(--deep)}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px clamp(32px,6vw,96px);align-items:start}
@@ -148,10 +157,14 @@ nav a:hover{color:var(--gold)}
 .sheet .del{background:rgba(255,122,95,.13);color:#ff9d88}
 .sheet .ins{background:rgba(227,189,130,.13);color:#f0d3a6}
 
-/* Experience */
-#experience h2{max-width:17em;font-size:clamp(36px,4.7vw,72px);line-height:1.03;letter-spacing:-.042em}
-.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(28px,3.4vw,56px);margin-top:clamp(40px,4.6vw,72px)}
-.facts li{padding-top:18px;border-top:1px solid var(--gold);font-size:18px;line-height:1.45}
+/* About us */
+#team h2{max-width:17em;font-size:clamp(36px,4.7vw,72px);line-height:1.03;letter-spacing:-.042em}
+#team .intro{max-width:36em}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,96px);margin-top:clamp(40px,4.6vw,72px)}
+.team article{padding-top:22px;border-top:1px solid var(--gold)}
+.team h3{font-size:clamp(27px,2.5vw,38px);letter-spacing:-.03em;line-height:1.1}
+.team p{margin-block:8px 22px;color:var(--soft)}
+.team li{padding-block:12px;border-top:1px solid var(--hair)}
 
 /* Contact */
 #contact{border-top:1px solid var(--hair)}
@@ -181,10 +194,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
   .shop img{height:190px;object-position:50% 26%}
 }
 @media(max-width:899px){
-  .hero,.two,.trace{grid-template-columns:minmax(0,1fr)}
+  .hero,.two,.trace,.auto{grid-template-columns:minmax(0,1fr)}
   .trace figure{margin-inline:calc(var(--pad)*-1)}
   .trace img{max-width:680px;margin-inline:auto}
-  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .team{grid-template-columns:minmax(0,1fr)}
   .packs{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:56px}
   .packs article{grid-template-rows:none;grid-row:auto}
 }
@@ -194,11 +207,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
   .order{padding:20px 20px 12px 46px}
   .row::before{left:-37px}
   .finds,#log{padding-inline:20px}
-  form,.facts,.sheet dl{grid-template-columns:minmax(0,1fr)}
+  form,.sheet dl{grid-template-columns:minmax(0,1fr)}
   .sheet dl{gap:4px}
   .sheet dd+dt{margin-top:12px}
   .svc li{grid-template-columns:minmax(0,1fr)}
-  nav a:first-child{display:none}
+  nav a:nth-child(odd){display:none}
   .acts{gap:10px}.acts .btn{flex:1 1 auto;padding-inline:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
@@ -214,6 +227,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
     <nav aria-label="Main">
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
+      <a href="#team">About us</a>
       <a href="#contact">Contact</a>
     </nav>
   </header>
@@ -272,6 +286,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
           <li><span>Database</span><div><h3>Database check</h3><p>Slow queries, missing indexes, and table design that will cause trouble as your data grows.</p></div></li>
           <li><span>Architecture</span><div><h3>Architecture review</h3><p>How your services connect, and where one failure would take the rest down with it.</p></div></li>
           <li><span>Every layer</span><div><h3>Security audit</h3><p>A basic audit looks for known weaknesses. An advanced audit goes further.</p></div></li>
+          <li><span>Every release</span><div><h3>Test automation</h3><p>Tests that run each time you release, so a fixed bug stays fixed.</p></div></li>
         </ul>
       </div>
     </div>
@@ -323,6 +338,22 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
           <a class="btn line" href="#contact" data-pick="Review and fix">Ask about this package</a>
         </article>
       </div>
+      <div class="auto">
+        <img src="img/tests.webp" width="1200" height="900" loading="lazy" alt="The layered checkout with a list of six automated tests on top, all passed.">
+        <div>
+          <h3>Test automation</h3>
+          <p class="what">We write automated tests for the parts your customers rely on, so a fixed bug can't come back unnoticed. Add it to any package, or take it on its own.</p>
+          <p class="price"><span data-price="3"></span></p>
+          <ul>
+            <li>Browser and mobile tests for your main customer journeys</li>
+            <li>API tests for the services behind them</li>
+            <li>Set up to run on each release</li>
+            <li>A handover, so your team can add more</li>
+          </ul>
+          <p class="need"><b>What we need from you</b>Access to your code, and a test environment.</p>
+          <a class="btn line" href="#contact" data-pick="Test automation">Ask about this package</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -347,15 +378,34 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
     </div>
   </section>
 
-  <section id="experience">
+  <section id="team">
     <div class="wrap">
-      <h2><span data-fill="experience" data-todo="Years"></span> of combined experience in fintech, health tech, SaaS and AI</h2>
-      <ul class="facts">
-        <li>Tested fintech systems that serve more than 80 million users</li>
-        <li>Tested US health software used by more than 10,000 practices</li>
-        <li>Cut one product's test cycle by about 70% with parallel test runs</li>
-        <li>Trained in the OWASP Top 10 security risks and in HIPAA privacy</li>
-      </ul>
+      <h2>Two test engineers with <span data-fill="experience" data-todo="years"></span> of combined experience</h2>
+      <p class="intro">Our background is in fintech, health tech, SaaS and AI.</p>
+      <div class="team">
+        <article>
+          <h3>Alif Ahmad</h3>
+          <p>Software development engineer in test</p>
+          <ul>
+            <li>Led and mentored a team of four test engineers on US health software</li>
+            <li>Built a test framework that saves over 250 hours of manual testing a year</li>
+            <li>Cut another product's test cycle by about 70% with parallel test runs</li>
+            <li>Works in Python, Java, C# and TypeScript</li>
+            <li>Trained in the OWASP Top 10 security risks and in HIPAA privacy</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Maruf Monem</h3>
+          <p>Senior quality assurance engineer</p>
+          <ul>
+            <li>Tests fintech apps and platforms used by millions of people</li>
+            <li>Has taken more than 20 major mobile app releases through testing</li>
+            <li>Builds mobile and browser test automation with Appium and Selenium</li>
+            <li>Finds the cause of live incidents from logs and monitoring</li>
+            <li>AWS Certified Cloud Practitioner, with a master's in computer science</li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -370,7 +420,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:var(--soft
         <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
         <div><label for="f-link">Link to your site <span>(optional)</span></label><input id="f-link" name="website" inputmode="url" autocomplete="url"></div>
-        <div><label for="f-pack">Package</label><select id="f-pack" name="package"><option>Not sure yet</option><option>Black box review</option><option>Code and architecture review</option><option>Review and fix</option></select></div>
+        <div><label for="f-pack">Package</label><select id="f-pack" name="package"><option>Not sure yet</option><option>Black box review</option><option>Code and architecture review</option><option>Review and fix</option><option>Test automation</option></select></div>
         <div class="full"><label for="f-msg">What should we look at?</label><textarea id="f-msg" name="message" aria-describedby="e-msg"></textarea><span class="err" id="e-msg"></span></div>
         <div class="trap" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="botcheck" tabindex="-1" autocomplete="off"></div>
         <div class="full"><button class="btn" id="send">Send enquiry</button></div>
@@ -394,7 +444,7 @@ const fill = (el, value, todo) => {
   el.textContent = value || todo;
   el.classList.toggle("todo", !value);
 };
-document.querySelectorAll("[data-fill]").forEach(el => fill(el, SITE[el.dataset.fill], el.dataset.todo));
+document.querySelectorAll("[data-fill]").forEach(el => fill(el, SITE[el.dataset.fill].replace(/^(\d+) /, "$1\u00a0"), el.dataset.todo));
 document.querySelectorAll("[data-price]").forEach(el => fill(el, SITE.prices[el.dataset.price], "Price to add"));
 if (SITE.email) document.querySelector("a[data-fill=email]").href = "mailto:" + SITE.email;
 if (SITE.name) document.title = SITE.name + ": software testing and code review";
