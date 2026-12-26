@@ -253,10 +253,13 @@ summary .i{width:20px;height:20px;color:var(--gold);transition:transform .2s var
   header{padding-block:10px}
   nav{gap:18px;font-size:15px}
   nav .wide{display:none}
-  .hero{gap:16px;padding-block:20px 32px}
+  .hero{gap:16px;padding-block:32px 48px}
+  .hero .more{display:none}
+  .hero h1 span{display:block}
   .lead,.intro{font-size:17px;line-height:1.55}
   .acts{gap:12px;margin-top:24px}
   .acts .btn{flex:1 1 auto;padding-inline:12px}
+  .hero .btn{flex:none;padding-inline:24px}
   .lab{grid-template-columns:minmax(0,1fr);gap:28px}
   .deep{font-size:18px}
   .under{margin-top:40px;gap:12px}
