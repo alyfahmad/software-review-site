@@ -1,0 +1,206 @@
+/* The sample checkout on the home page and its 3D view */
+{
+const $ = id => document.getElementById(id);
+
+/* Checkout. The bugs here are deliberate, and "Fix all four" removes them. */
+const bugs = [
+  { row: "r-total", title: "The total is $10 too high", text: "In the code, an extra 10 was left in the sum.", now: "The total adds up", hint: "" },
+  { row: "r-qty", title: "Quantity goes below zero", text: "In the database, nothing stops a negative quantity.", now: "Quantity stops at one", hint: "Try the minus button." },
+  { row: "r-place", title: "Two presses make two orders", text: "In the architecture, the order service accepts the same cart twice.", now: "One cart makes one order", hint: "Try pressing Place order twice." },
+  { row: "r-faint", title: "The returns note is too faint", text: "On the screen, contrast is 1.6 to 1. The minimum is 4.5.", now: "The returns note is readable", hint: "Try tapping the text that's hard to read." }
+];
+let found, fixed, qty, orders, id;
+const money = n => (n < 0 ? "−$" : "$") + Math.abs(n).toFixed(2);
+const log = (text, kind) => {
+  const p = document.createElement("p");
+  p.textContent = text;
+  if (kind) p.className = kind;
+  $("log").append(p);
+  while ($("log").childElementCount > 40) $("log").firstChild.remove();
+  $("log").scrollTop = 1e6;
+};
+const list = () => {
+  $("finds").replaceChildren(...bugs.map((b, i) => {
+    const li = document.createElement("li"), n = document.createElement("b"), d = document.createElement("div");
+    n.textContent = fixed ? "" : i + 1;
+    li.className = found.has(i) ? "found" : "";
+    if (found.has(i)) {
+      const s = document.createElement("strong");
+      s.textContent = fixed ? b.now : b.title;
+      d.append(s, fixed ? "Fixed. Try it again." : b.text);
+    } else d.textContent = b.hint;
+    li.append(n, d);
+    $(b.row).classList.toggle("on", found.has(i) && !fixed);
+    return li;
+  }));
+  $("count").textContent = fixed ? "All four fixed" : found.size === 4 ? "All four found" : found.size + " of 4 bugs found";
+  $("next").textContent = fixed ? "Start over" : found.size === 4 ? "Fix all four" : "Show all four";
+  $("next").classList.toggle("line", fixed || found.size < 4);
+  $("lab").classList.toggle("fixed", fixed);
+};
+const find = i => {
+  if (fixed || found.has(i)) return;
+  found.add(i);
+  list();
+  lift(i);
+};
+
+/* The 3D stack. lift() takes the sheets apart, fold() closes them again. */
+const stage = $("stage"), stack = $("stack"), app = $("app");
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const parts = [["total = items + 6 + 10", "total = items + 6"], ["1047  desk lamp   -1", "CHECK (qty >= 1)"], ["Orders: same cart, x2", "Orders: 1 per cart"]];
+let open = false, turn, base = 57, timer, dragged = false;
+const place = el => { let x = 0, y = 0; for (let n = el; n && n !== app; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
+const pose = () => {
+  const W = app.offsetWidth, H = app.offsetHeight, css = (k, v) => stack.style.setProperty(k, v);
+  if (!open) { css("--up", "0px"); css("--s", 1); css("--rx", "0deg"); css("--ry", "0deg"); css("--rz", "0deg"); return; }
+  const rad = Math.PI / 180, a = turn.x * rad, z = 38 * rad;
+  const wide = W * Math.cos(z) + H * Math.sin(z), tall = (W * Math.sin(z) + H * Math.cos(z)) * Math.cos(base * rad);
+  const s = Math.min(.66, W * .97 / wide), drop = Math.max(0, H * (base > 60 ? 1.1 : 1.04) - tall * s), g = Math.min(drop / (3 * Math.sin(base * rad) * s), 320);
+  css("--g", g + "px"); css("--s", s); css("--up", -1.5 * g * Math.sin(a) * s + "px");
+  css("--rx", turn.x + "deg"); css("--ry", "0deg"); css("--rz", turn.z + "deg");
+};
+const mark = () => {
+  const W = app.offsetWidth, H = app.offsetHeight;
+  [["total", .5], ["minus", .5], ["place", .5]].forEach(([el, f], i) => {
+    const q = place($(el)), row = place($(bugs[i].row)), y = row.y + row.h / 2 + "px", x = q.x + q.w * f + "px";
+    $("f-" + i).style.setProperty("--y", y);
+    $("f-" + i).textContent = parts[i][fixed ? 1 : 0];
+    $("f-" + i).classList.toggle("hit", found.has(i));
+    document.querySelectorAll(`.beam[data-i="${i}"]`).forEach(b => { b.style.setProperty("--x", x); b.style.setProperty("--y", y); b.classList.toggle("hit", found.has(i)); });
+  });
+  const c = place($("r-place")).y + 40, box = (x, y, w, t) => `<rect x="${x}" y="${y}" width="${w}" height="50" rx="10"/><text x="${x + w / 2}" y="${y + 32}" text-anchor="middle" stroke="none" fill="#9db0ae">${t}</text>`;
+  $("wires").innerHTML = `<path d="M${W * .5} 80V${c}M${W * .5} ${c * .5}H${W * .24}V${c * .72}M${W * .5} ${c * .5}H${W * .76}V${c * .72}"/>` + box(W * .5 - 75, 36, 150, "Checkout") + box(W * .24 - 62, c * .5 + 34, 124, "Email") + box(W * .76 - 62, c * .5 + 34, 124, "Cache");
+};
+const say = text => {
+  $("say").textContent = text || (fixed ? "All fixed. Try to break it again." : found.size === 4 ? "That's all four." : `${4 - found.size} bugs left. Tap around to find ${found.size === 3 ? "it" : "them"}.`.replace("1 bugs", "1 bug"));
+  $("view").lastElementChild.textContent = !open ? "See inside" : fixed || found.size === 4 ? "Close it" : "Keep looking";
+};
+const lift = i => {
+  clearTimeout(timer);
+  open = true;
+  base = app.offsetWidth > app.offsetHeight ? 65 : 57;
+  turn = { x: base, z: -38 };
+  $("lab").classList.add("open");
+  stack.classList.remove("live");
+  if (app.contains(document.activeElement)) $("view").focus({ preventScroll: true });
+  app.inert = true;
+  $("box").hidden = true;
+  document.querySelectorAll(".deep").forEach(d => { const k = +d.style.getPropertyValue("--k"); d.classList.toggle("dim", i < 3 && !fixed && k !== i + 1); });
+  mark(); pose();
+  say(i === undefined ? "Drag to turn it. Each beam runs from a bug to its cause." : bugs[i].text);
+};
+const fold = () => {
+  clearTimeout(timer);
+  open = false;
+  $("lab").classList.remove("open");
+  stack.classList.remove("live");
+  app.inert = false;
+  pose(); say();
+};
+$("view").onclick = () => open ? fold() : lift();
+stage.addEventListener("pointerdown", e => {
+  dragged = false;
+  if (!open) return;
+  clearTimeout(timer);
+  const x = e.clientX, y = e.clientY, from = { ...turn };
+  const move = m => {
+    if (Math.abs(m.clientX - x) + Math.abs(m.clientY - y) > 6) dragged = true;
+    if (!dragged) return;
+    stack.classList.add("live");
+    turn = { x: Math.max(30, Math.min(78, from.x - (m.pointerType === "touch" ? 0 : (m.clientY - y) * .15))), z: Math.max(-80, Math.min(10, from.z - (m.clientX - x) * .25)) };
+    pose();
+  };
+  const end = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", end); removeEventListener("pointercancel", end); };
+  addEventListener("pointermove", move); addEventListener("pointerup", end); addEventListener("pointercancel", end);
+});
+stage.addEventListener("click", e => { if (open && !dragged && !app.contains(e.target)) fold(); });
+addEventListener("resize", () => { mark(); pose(); });
+const draw = () => {
+  $("qty").textContent = String(qty).replace("-", "−");
+  $("items").textContent = money(qty * 40);
+  $("total").textContent = money(qty * 40 + (fixed ? 6 : 16));
+  $("place").disabled = fixed && orders > 0;
+  $("place").textContent = fixed && orders > 0 ? "Order placed" : "Place order";
+  $("orders").textContent = !orders ? "" : orders === 1 ? "1 order placed. Thank you." : orders + " orders placed. " + orders + " payments taken.";
+};
+const start = () => {
+  found = new Set([0]); fixed = false; qty = 1; orders = 0; id = 1041;
+  $("log").replaceChildren();
+  log("GET /checkout 200");
+  log("total: expected 46.00, got 56.00", "bad");
+  list(); draw(); mark(); fold();
+};
+$("minus").onclick = () => {
+  if (fixed && qty <= 1) return log("qty stays at 1", "good");
+  qty = Math.max(-9, qty - 1);
+  draw();
+  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2), qty < 0 ? "bad" : "");
+  if (qty < 0) find(1);
+};
+$("plus").onclick = () => {
+  qty = Math.min(9, qty + 1);
+  draw();
+  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2));
+};
+$("place").onclick = () => {
+  orders++; id++;
+  draw();
+  log("POST /orders 201, order " + id);
+  if (fixed) return log("button locked after one press", "good");
+  if (orders > 1) { log("same cart, charged again", "bad"); find(2); }
+};
+$("faint").onclick = () => {
+  if (fixed) return log("contrast 7.1, passes", "good");
+  log("contrast 1.6, minimum is 4.5", "bad");
+  find(3);
+};
+/* On a phone the button sits under the stack, so bring the stack back into view */
+const show = () => {
+  const r = stage.getBoundingClientRect(), off = r.top < 0 || r.bottom > innerHeight + 120;
+  if (off) scrollTo({ top: scrollY + r.top - Math.max(16, (innerHeight - r.height - 120) / 2), behavior: still ? "auto" : "smooth" });
+  return off;
+};
+$("next").onclick = () => {
+  const moved = show();
+  if (fixed) return start();
+  if (found.size < 4) { bugs.forEach((b, i) => found.add(i)); log("4 bugs found"); list(); return lift(); }
+  fixed = true; orders = 0; qty = Math.max(1, qty);
+  list(); draw(); lift(); say("Each cause is fixed at its own layer.");
+  timer = setTimeout(fold, still ? 0 : moved ? 4200 : 3200);
+  ["total adds up", "qty can't go below 1", "one order for each cart", "returns note is readable"].forEach(t => log(t, "good"));
+};
+start();
+
+/* Opening move: the stack starts apart, then closes into the checkout */
+if (!still) {
+  lift(0);
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    if (open) timer = setTimeout(fold, 3000);
+  }, { threshold: .45 }).observe(stage);
+}
+document.fonts?.ready.then(() => { mark(); pose(); });
+
+/* With a mouse, the checkout leans toward the pointer and shows what is under it, as browser tools do */
+if (matchMedia("(hover:hover)").matches) {
+  const box = $("box");
+  stage.addEventListener("pointermove", e => {
+    if (open || still) return;
+    const r = stage.getBoundingClientRect();
+    stack.classList.add("live");
+    stack.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 9 + "deg");
+    stack.style.setProperty("--rx", ((e.clientY - r.top) / r.height - .5) * -7 + "deg");
+  });
+  app.addEventListener("pointerover", e => {
+    const t = e.target.closest("[data-el]");
+    box.hidden = !t || open;
+    if (box.hidden) return;
+    const q = place(t);
+    box.style.cssText = `left:${q.x}px;top:${q.y}px;width:${q.w}px;height:${q.h}px`;
+    box.firstChild.textContent = t.dataset.el + "  " + q.w + " × " + q.h;
+  });
+  stage.addEventListener("pointerleave", () => { box.hidden = true; if (!open) { stack.classList.remove("live"); pose(); } });
+}
+}

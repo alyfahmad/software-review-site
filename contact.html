@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Faultmark</title>
+<meta name="description" content="Send a link and a few lines about what worries you. We'll reply by email.">
+<meta name="theme-color" content="#0a181a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102427'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e3bd82' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ff5b3d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- Icons: Lucide, lucide.dev, ISC license -->
+  <symbol id="mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="#e3bd82" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="#ff7a5f"/></symbol>
+</defs></svg>
+
+<div class="wrap">
+  <header>
+    <a class="name" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Faultmark</a>
+    <nav aria-label="Main">
+      <a href="index.html#services" class="wide">Services</a>
+      <a href="index.html#expertise" class="wide">Expertise</a>
+      <a href="packages.html">Packages</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+  <section class="ask">
+    <div class="wrap two">
+      <div class="talk">
+        <h1>Tell us what to test</h1>
+        <p>Send a link and a few lines about what worries you. We'll reply by email.</p>
+        <p>Still choosing? <a href="packages.html">Compare the packages</a> or <a href="faq.html">read the FAQ</a>.</p>
+      </div>
+      <!-- FormSubmit emails each enquiry to the address in "action". The README says how to change it.
+           data-email is the address a visitor sees only if sending fails. -->
+      <form id="form" action="https://formsubmit.co/alyfahmad@gmail.com" method="POST" data-email="alyfahmad@gmail.com">
+        <input type="hidden" name="_subject" value="New Faultmark enquiry">
+        <input type="hidden" name="_template" value="table">
+        <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
+        <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+        <div><label for="f-link">Link to your site <span>(optional)</span></label><input id="f-link" name="website" inputmode="url" autocomplete="url"></div>
+        <div><label for="f-pack">Package</label><select id="f-pack" name="package"><option value="Not sure yet">Not sure yet</option><option data-key="black-box">Black box review</option><option data-key="code">Code and architecture review</option><option data-key="fix">Review and fix</option><option data-key="automation">Test automation</option></select></div>
+        <div class="full"><label for="f-msg">What should we look at?</label><textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea><span class="err" id="e-msg"></span></div>
+        <div class="trap" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <div class="full send"><button class="btn" id="send">Send enquiry</button><p class="fine">FormSubmit, a form service, delivers your message to our inbox.</p></div>
+        <div class="full" id="status" role="status"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <a class="name" href="index.html"><svg aria-hidden="true"><use href="#mark"/></svg>Faultmark</a>
+  <nav aria-label="Footer">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#expertise">Expertise</a>
+    <a href="packages.html">Packages</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+</footer>
+<script src="js/contact.js"></script>
+</body>
+</html>
