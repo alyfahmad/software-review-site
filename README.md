@@ -9,18 +9,18 @@ A static site with no build step and no back end. Every link is relative, so it 
 - `css/site.css`: styles for every page
 - `js/demo.js`: the sample checkout and its 3D view
 - `js/contact.js`: sends the enquiry form
-- `js/form-key.js`: the key for the enquiry form
 
 The header and footer are repeated in each page, so change them in all four.
 
 ## Enquiry form
 
-[Web3Forms](https://web3forms.com) emails each enquiry. Its free plan covers 250 a month.
+[FormSubmit](https://formsubmit.co) emails each enquiry to the address in the form's `action` in `contact.html`.
 
-1. On web3forms.com, press **Create your form** and verify the email address that should get the enquiries.
-2. Paste the access key between the quotes in `js/form-key.js`. The key is made to be public, so it can be in this repository.
+1. The first enquiry makes FormSubmit send a confirmation email to that address. Confirm it once. Enquiries sent before that are held for up to 30 days and delivered after you confirm.
+2. FormSubmit then gives you a random string to use in place of the address. Put it in `action`, so the address isn't there for spam bots to collect.
+3. If you change the address, confirm the new one the same way.
 
-Until a key is there, the form asks the visitor to email the message instead. `data-email` in `contact.html` is the address it gives, also when sending fails.
+`data-email` is the address a visitor sees if sending fails.
 
 ## Prices
 

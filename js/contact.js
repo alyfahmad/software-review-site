@@ -1,4 +1,4 @@
-/* The enquiry form. Web3Forms emails each enquiry, so there is no back end.
+/* The enquiry form. FormSubmit emails each enquiry, so there is no back end.
    If sending fails, the visitor can email the same message instead. */
 {
 const $ = id => document.getElementById(id);
@@ -28,7 +28,7 @@ const valid = () => {
   return !ok.includes(false);
 };
 
-const failed = why => {
+const failed = () => {
   const to = form.dataset.email;
   const body = `Name: ${value("name")}\nEmail: ${value("email")}\nSite: ${value("link") || "not given"}\nPackage: ${value("pack")}\n\n${value("msg")}`;
   const text = document.createElement("pre"), acts = document.createElement("div"), mail = document.createElement("a"), copy = document.createElement("button");
@@ -41,7 +41,7 @@ const failed = why => {
   copy.onclick = () => navigator.clipboard.writeText(body).then(() => { copy.textContent = "Copied"; }, () => getSelection().selectAllChildren(text));
   acts.className = "acts";
   acts.append(mail, copy);
-  status.replaceChildren(why + " " + to + ".", acts, text);
+  status.replaceChildren("We couldn't confirm that your enquiry was sent. Your text is still here. You can try again, or email it to " + to + ".", acts, text);
 };
 
 form.addEventListener("submit", async e => {
@@ -53,19 +53,19 @@ form.addEventListener("submit", async e => {
     form.reset();
     status.textContent = "Enquiry sent. We'll reply by email.";
   };
-  if (value("trap")) return sent(); // Only a bot fills in the hidden box
-  if (!window.FORM_KEY) return failed("Your message is ready. Please email it to");
-  const { leave_empty, ...fields } = Object.fromEntries(new FormData(form));
-  const body = JSON.stringify({ ...fields, access_key: window.FORM_KEY.trim(), from_name: "Faultmark website", subject: "New Faultmark enquiry: " + value("pack") });
+  const { _honey, ...fields } = Object.fromEntries(new FormData(form));
+  if (_honey) return sent(); // Only a bot fills in the hidden box
+  /* FormSubmit's direct sending expects JSON. Other formats can arrive as a blank email. */
+  const body = JSON.stringify({ ...fields, website: value("link") || "Not given", _subject: "New Faultmark enquiry: " + value("pack") });
   send.disabled = true;
   send.textContent = "Sending";
   const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 20000);
   try {
-    const res = await fetch(form.action, { method: "POST", body, headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: stop.signal });
+    const res = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", body, headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: stop.signal });
     const out = await res.json();
     if (!res.ok || String(out.success) !== "true") throw new Error(out.message);
     sent();
-  } catch { failed("We couldn't confirm that your enquiry was sent. Your text is still here. You can try again, or email it to"); }
+  } catch { failed(); }
   clearTimeout(timer);
   send.disabled = false;
   send.textContent = "Send enquiry";

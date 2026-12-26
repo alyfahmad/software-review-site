@@ -40,16 +40,18 @@
         <p>Send a link and a few lines about what worries you. We'll reply by email.</p>
         <p>Still choosing? <a href="packages.html">Compare the packages</a> or <a href="faq.html">read the FAQ</a>.</p>
       </div>
-      <!-- Web3Forms emails each enquiry, using the key in js/form-key.js.
+      <!-- FormSubmit emails each enquiry to the address in "action". The README says how to change it.
            data-email is the address a visitor sees only if sending fails. -->
-      <form id="form" action="https://api.web3forms.com/submit" method="POST" data-email="alyfahmad@gmail.com">
+      <form id="form" action="https://formsubmit.co/alyfahmad@gmail.com" method="POST" data-email="alyfahmad@gmail.com">
+        <input type="hidden" name="_subject" value="New Faultmark enquiry">
+        <input type="hidden" name="_template" value="table">
         <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="err" id="e-email"></span></div>
         <div><label for="f-link">Link to your site <span>(optional)</span></label><input id="f-link" name="website" inputmode="url" autocomplete="url"></div>
         <div><label for="f-pack">Package</label><select id="f-pack" name="package"><option value="Not sure yet">Not sure yet</option><option data-key="black-box">Black box review</option><option data-key="code">Code and architecture review</option><option data-key="fix">Review and fix</option><option data-key="automation">Test automation</option></select></div>
         <div class="full"><label for="f-msg">What should we look at?</label><textarea id="f-msg" name="message" required aria-describedby="e-msg"></textarea><span class="err" id="e-msg"></span></div>
-        <div class="trap" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="leave_empty" tabindex="-1" autocomplete="off"></div>
-        <div class="full send"><button class="btn" id="send">Send enquiry</button><p class="fine">Web3Forms, a form service, delivers your message to our inbox.</p></div>
+        <div class="trap" aria-hidden="true"><label for="f-trap">Leave this empty</label><input id="f-trap" name="_honey" tabindex="-1" autocomplete="off"></div>
+        <div class="full send"><button class="btn" id="send">Send enquiry</button><p class="fine">FormSubmit, a form service, delivers your message to our inbox.</p></div>
         <div class="full" id="status" role="status"></div>
       </form>
     </div>
@@ -66,7 +68,6 @@
     <a href="contact.html" aria-current="page">Contact</a>
   </nav>
 </footer>
-<script src="js/form-key.js"></script>
 <script src="js/contact.js"></script>
 </body>
 </html>
