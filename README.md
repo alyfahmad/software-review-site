@@ -6,6 +6,7 @@ A static site with no build step and no back end. Every link is relative, so it 
 - `packages.html`: the four packages and what each one covers
 - `faq.html`: questions and answers
 - `contact.html`: enquiry form
+- `img/badge-sample.svg`: the sample Faultmark Tested badge. Each real one names its own release and date.
 - `css/site.css`: styles for every page
 - `js/demo.js`: the sample checkout and its 3D view
 - `js/contact.js`: sends the enquiry form

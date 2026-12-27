@@ -146,7 +146,7 @@ header nav svg{display:none}
 .intro{margin-top:16px;font-size:18px;color:var(--soft);max-width:29em}
 .sheet{border:1px solid var(--hair);border-radius:16px;overflow:hidden;background:var(--raised)}
 .sheet .meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px clamp(20px,2.6vw,36px);border-bottom:1px solid var(--hair);font:400 14px/1.6 var(--mono);color:var(--soft)}
-.sheet .meta span:last-child{color:var(--bug)}
+.sheet .meta span+span{color:var(--bug)}
 .sheet .body{padding:clamp(20px,2.6vw,36px)}
 .sheet h3{font-size:clamp(24px,2.1vw,30px);line-height:1.18;letter-spacing:-.018em}
 .sheet dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:14px 20px;margin-top:24px}
@@ -156,6 +156,14 @@ header nav svg{display:none}
 .sheet pre span{display:block;width:max-content;min-width:100%;padding-inline:clamp(20px,2.6vw,36px)}
 .sheet .del{background:rgba(255,122,95,.13);color:#ff9d88}
 .sheet .ins{background:rgba(227,189,130,.13);color:#f0d3a6}
+
+/* Tested badge */
+#tested .two{align-items:center}
+.badge{display:block;width:min(100%,400px);height:auto;margin-top:clamp(28px,3vw,44px);border-radius:14px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+.terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,3.4vw,52px);margin-top:clamp(40px,4.6vw,72px)}
+.terms li{padding-top:20px;border-top:1px solid var(--hair)}
+.terms p{margin-top:8px;color:var(--soft)}
+#tested+section{border-top:1px solid var(--hair)}
 
 /* Expertise */
 #expertise h2{max-width:15em}
@@ -245,6 +253,7 @@ summary .i{width:20px;height:20px;color:var(--gold);transition:transform .2s var
   .kit dl{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero,.two,.trace,.packs,.group{grid-template-columns:minmax(0,1fr)}
   .trace{grid-template-rows:none;gap:20px}
+  .terms{grid-template-columns:minmax(0,1fr);gap:24px}
   .trace h2,.trace figure,.svc{grid-column:1;grid-row:auto}
   .trace figure{margin:0 calc(var(--pad)*-1)}
   .trace img{max-width:560px;margin-inline:auto}
