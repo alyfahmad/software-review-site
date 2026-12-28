@@ -2,11 +2,12 @@
 {
 const $ = id => document.getElementById(id);
 
-/* Checkout. The bugs here are deliberate, and "Fix all four" removes them. */
+/* Checkout. The bugs here are deliberate, and "Fix all five" removes them. */
 const bugs = [
   { row: "r-total", title: "Total silently rounds up to $51", text: "In the code, Math.ceil() turns $50.12 into $51.00.", now: "The total rounds to the cent", hint: "" },
-  { row: "r-qty", title: "Negative qty turns into a credit", text: "In the database, no CHECK (qty >= 1) stops −1 from saving.", now: "Quantity stops at one", hint: "Try the minus button." },
+  { row: "r-qty", title: "Quantity goes below zero", text: "In the database, nothing stops a negative order from saving.", now: "Quantity stops at one", hint: "Try the minus button." },
   { row: "r-place", title: "Missing idempotency charges twice", text: "In the architecture, POST /orders accepts duplicate cart IDs.", now: "One cart makes one order", hint: "Try pressing Place order twice." },
+  { row: "r-items", title: "Empty cart still charges delivery", text: "You can order 0 lamps and still pay $6.00 for delivery.", now: "Empty orders are blocked", hint: "Try ordering with 0 lamps." },
   { row: "r-faint", title: "Returns text fails WCAG contrast", text: "On the screen, contrast is 1.6:1. The minimum is 4.5:1.", now: "The returns note is readable", hint: "Try tapping the text that's hard to read." }
 ];
 const UNIT_CENTS = 4412, SHIP_CENTS = 600;
@@ -39,9 +40,9 @@ const list = () => {
     $(b.row).classList.toggle("on", found.has(i) && !fixed);
     return li;
   }));
-  $("count").textContent = fixed ? "All four fixed" : found.size === 4 ? "All four found" : found.size + " of 4 bugs found";
-  $("next").textContent = fixed ? "Start over" : found.size === 4 ? "Fix all four" : "Show all four";
-  $("next").classList.toggle("line", fixed || found.size < 4);
+  $("count").textContent = fixed ? "All five fixed" : found.size === bugs.length ? "All five found" : found.size + " of " + bugs.length + " bugs found";
+  $("next").textContent = fixed ? "Start over" : found.size === bugs.length ? "Fix all five" : "Show all five";
+  $("next").classList.toggle("line", fixed || found.size < bugs.length);
   $("lab").classList.toggle("fixed", fixed);
 };
 const find = i => {
@@ -54,7 +55,7 @@ const find = i => {
 /* The 3D stack. lift() takes the sheets apart, fold() closes them again. */
 const stage = $("stage"), stack = $("stack"), app = $("app");
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const parts = [["total = Math.ceil(sum)", "total = round2(sum)"], ["qty: -1 (no CHECK rule)", "CHECK (qty >= 1)"], ["POST /orders  (no key)", "idempotencyKey: cart.id"]];
+const parts = [["total = Math.ceil(sum)", "total = round2(sum)"], ["1047  desk lamp   -1", "min qty: 1"], ["POST /orders  (no key)", "idempotencyKey: cart.id"]];
 let open = false, turn, base = 57, timer, dragged = false;
 const place = el => { let x = 0, y = 0; for (let n = el; n && n !== app; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
 const pose = () => {
@@ -79,8 +80,8 @@ const mark = () => {
   $("wires").innerHTML = `<path d="M${W * .5} 80V${c}M${W * .5} ${c * .5}H${W * .24}V${c * .72}M${W * .5} ${c * .5}H${W * .76}V${c * .72}"/>` + box(W * .5 - 75, 36, 150, "Checkout") + box(W * .24 - 62, c * .5 + 34, 124, "Email") + box(W * .76 - 62, c * .5 + 34, 124, "Cache");
 };
 const say = text => {
-  $("say").textContent = text || (fixed ? "All fixed. Try to break it again." : found.size === 4 ? "That's all four." : `${4 - found.size} bugs left. Tap around to find ${found.size === 3 ? "it" : "them"}.`.replace("1 bugs", "1 bug"));
-  $("view").lastElementChild.textContent = !open ? "See inside" : fixed || found.size === 4 ? "Close it" : "Keep looking";
+  $("say").textContent = text || (fixed ? "All fixed. Try to break it again." : found.size === bugs.length ? "That's all five." : `${bugs.length - found.size} bugs left. Tap around to find ${found.size === bugs.length - 1 ? "it" : "them"}.`.replace("1 bugs", "1 bug"));
+  $("view").lastElementChild.textContent = !open ? "See inside" : fixed || found.size === bugs.length ? "Close it" : "Keep looking";
 };
 const lift = i => {
   clearTimeout(timer);
@@ -138,7 +139,7 @@ const start = () => {
   list(); draw(); mark(); fold();
 };
 $("minus").onclick = () => {
-  if (fixed && qty <= 1) return log("CHECK (qty >= 1): stays at 1", "good");
+  if (fixed && qty <= 1) return log("qty stays at 1", "good");
   qty = Math.max(-9, qty - 1);
   const s = sumFor(qty), t = totalFor(qty);
   draw();
@@ -156,12 +157,13 @@ $("place").onclick = () => {
   draw();
   log("POST /orders 201, order " + id);
   if (fixed) return log("idempotencyKey locked button", "good");
+  if (qty === 0) { log("empty cart, billed $6.00 delivery", "bad"); find(3); }
   if (orders > 1) { log("duplicate cart, no idempotency key", "bad"); find(2); }
 };
 $("faint").onclick = () => {
   if (fixed) return log("WCAG contrast 7.1:1, passes", "good");
   log("WCAG contrast 1.6:1 (min 4.5:1)", "bad");
-  find(3);
+  find(4);
 };
 /* On a phone the button sits under the stack, so bring the stack back into view */
 const show = () => {
@@ -172,11 +174,11 @@ const show = () => {
 $("next").onclick = () => {
   const moved = show();
   if (fixed) return start();
-  if (found.size < 4) { bugs.forEach((b, i) => found.add(i)); log("4 bugs found"); list(); return lift(); }
+  if (found.size < bugs.length) { bugs.forEach((b, i) => found.add(i)); log(bugs.length + " bugs found"); list(); return lift(); }
   fixed = true; orders = 0; qty = Math.max(1, qty);
   list(); draw(); lift(); say("Each cause is fixed at its own layer.");
   timer = setTimeout(fold, still ? 0 : moved ? 4200 : 3200);
-  ["total rounds to the cent", "CHECK (qty >= 1) enforced", "idempotency key prevents duplicates", "returns note meets WCAG AA"].forEach(t => log(t, "good"));
+  ["total rounds to the cent", "qty stops at 1", "idempotency key prevents duplicates", "empty orders are blocked", "returns note meets WCAG AA"].forEach(t => log(t, "good"));
 };
 start();
 

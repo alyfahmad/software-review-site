@@ -45,7 +45,7 @@
 
 <!--  HERO Section-->
   <div class="hero">
-    <h1>This checkout has four bugs. Can you find them?</h1>
+    <h1>This checkout has five bugs. Can you find them?</h1>
     <div>
       <h4>Full-stack QA &amp; debugging for teams that move fast.</h4>
       <p class="lead">We read the code behind your software and trace every bug to its root cause from the frontend straight to the logs. Backed by <strong>150+</strong> releases, hundreds of sprints, and <strong>12+ years</strong> of combined QA experience, we help you ship with confidence. Need the fix, not just the bug report? We handle that, too.</p>
@@ -83,7 +83,7 @@ render({ items,
 form.onsubmit = pay;</pre>
       <div class="fault" id="f-0"></div><b>Code</b>
     </div>
-    <div class="app sheet3" id="app" role="group" aria-label="Sample checkout with four planted bugs">
+    <div class="app sheet3" id="app" role="group" aria-label="Sample checkout with five planted bugs">
       <div class="bar"><i></i><i></i><i></i><span>shop.example/checkout</span></div>
       <div class="shop">
         <img src="img/lamp.webp" width="900" height="900" alt="A desk lamp with a dark metal shade and a brass stem." data-el="img.product">
@@ -91,12 +91,12 @@ form.onsubmit = pay;</pre>
           <h3 data-el="h3.title">Your order</h3>
           <div class="row" id="r-qty" data-n="2"><span class="item"><img src="img/lamp.webp" width="44" height="44" alt="">Desk lamp</span>
             <span class="qty" data-el="div.quantity"><button type="button" id="minus" aria-label="One fewer lamp"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output id="qty">1</output><button type="button" id="plus" aria-label="One more lamp"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div>
-          <div class="row" data-el="div.items"><span>Lamps, $44.12 each</span><span class="num" id="items">$44.12</span></div>
+          <div class="row" id="r-items" data-n="4" data-el="div.items"><span>Lamps, $44.12 each</span><span class="num" id="items">$44.12</span></div>
           <div class="row" data-el="div.delivery"><span>Delivery</span><span class="num">$6.00</span></div>
           <div class="row total" id="r-total" data-n="1" data-el="div.total"><span>Total</span><span class="num" id="total">$51.00</span></div>
           <div class="row" id="r-place" data-n="3" style="padding-block:10px"><button type="button" class="place" id="place" data-el="button.place-order">Place order</button></div>
           <div class="orders" id="orders" role="status"></div>
-          <div class="row" id="r-faint" data-n="4" style="border:0"><button type="button" class="faint" id="faint" data-el="small.returns">Lamps can't be returned once opened.</button></div>
+          <div class="row" id="r-faint" data-n="5" style="border:0"><button type="button" class="faint" id="faint" data-el="small.returns">Lamps can't be returned once opened.</button></div>
         </div>
       </div>
       <div id="box" hidden><b></b></div>
@@ -112,9 +112,9 @@ form.onsubmit = pay;</pre>
     </div>
     <div class="side">
       <div class="finds">
-        <h3 id="count" aria-live="polite">1 of 4 bugs found</h3>
+        <h3 id="count" aria-live="polite">1 of 5 bugs found</h3>
         <ol id="finds"></ol>
-        <button type="button" class="btn line" id="next">Show all four</button>
+        <button type="button" class="btn line" id="next">Show all five</button>
       </div>
       <div id="log" role="log" aria-live="off" aria-label="Console" tabindex="0"></div>
     </div>
