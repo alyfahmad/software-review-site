@@ -5,10 +5,10 @@ const $ = id => document.getElementById(id);
 /* Checkout. The bugs here are deliberate, and "Fix all five" removes them. */
 const bugs = [
   { row: "r-total", title: "Total silently rounds up to $51", text: "In the code, Math.ceil() turns $50.12 into $51.00.", now: "The total rounds to the cent", hint: "" },
-  { row: "r-qty", title: "Quantity goes below zero", text: "In the database, nothing stops a negative order from saving.", now: "Quantity stops at one", hint: "Try the minus button." },
-  { row: "r-place", title: "Missing idempotency charges twice", text: "In the architecture, POST /orders accepts duplicate cart IDs.", now: "One cart makes one order", hint: "Try pressing Place order twice." },
-  { row: "r-items", title: "Empty cart still charges delivery", text: "You can order 0 lamps and still pay $6.00 for delivery.", now: "Empty orders are blocked", hint: "Try ordering with 0 lamps." },
-  { row: "r-faint", title: "Returns text fails WCAG contrast", text: "On the screen, contrast is 1.6:1. The minimum is 4.5:1.", now: "The returns note is readable", hint: "Try tapping the text that's hard to read." }
+  { row: "r-qty", title: "Quantity goes below zero", text: "In the database, nothing stops a negative order from saving.", now: "Quantity stops at one", hint: "Keep hitting minus. See what happens." },
+  { row: "r-place", title: "Missing idempotency charges twice", text: "In the architecture, POST /orders accepts duplicate cart IDs.", now: "One cart makes one order", hint: "Press Place order twice." },
+  { row: "r-items", title: "Empty cart still charges delivery", text: "You can order 0 lamps and still pay $6.00 for delivery.", now: "Empty orders are blocked", hint: "Order 0 lamps. What could go wrong?" },
+  { row: "r-faint", title: "Returns text fails WCAG contrast", text: "On the screen, contrast is 1.6:1. The minimum is 4.5:1.", now: "The returns note is readable", hint: "What text? Can barely see it. Where are my glasses!" }
 ];
 const UNIT_CENTS = 4412, SHIP_CENTS = 600;
 let found, fixed, qty, orders, id;
@@ -34,7 +34,7 @@ const list = () => {
     if (found.has(i)) {
       const s = document.createElement("strong");
       s.textContent = fixed ? b.now : b.title;
-      d.append(s, fixed ? "Fixed. Try it again." : b.text);
+      d.append(s, fixed ? "Fixed. Give it another go." : b.text);
     } else d.textContent = b.hint;
     li.append(n, d);
     $(b.row).classList.toggle("on", found.has(i) && !fixed);
