@@ -4,12 +4,18 @@ const $ = id => document.getElementById(id);
 
 /* Checkout. The bugs here are deliberate, and "Fix all four" removes them. */
 const bugs = [
-  { row: "r-total", title: "The total is $10 too high", text: "In the code, an extra 10 was left in the sum.", now: "The total adds up", hint: "" },
-  { row: "r-qty", title: "Quantity goes below zero", text: "In the database, nothing stops a negative quantity.", now: "Quantity stops at one", hint: "Try the minus button." },
-  { row: "r-place", title: "Two presses make two orders", text: "In the architecture, the order service accepts the same cart twice.", now: "One cart makes one order", hint: "Try pressing Place order twice." },
-  { row: "r-faint", title: "The returns note is too faint", text: "On the screen, contrast is 1.6 to 1. The minimum is 4.5.", now: "The returns note is readable", hint: "Try tapping the text that's hard to read." }
+  { row: "r-total", title: "Total silently rounds up to $51", text: "In the code, Math.ceil() turns $50.12 into $51.00.", now: "The total rounds to the cent", hint: "" },
+  { row: "r-qty", title: "Negative qty turns into a credit", text: "In the database, no CHECK (qty >= 1) stops −1 from saving.", now: "Quantity stops at one", hint: "Try the minus button." },
+  { row: "r-place", title: "Missing idempotency charges twice", text: "In the architecture, POST /orders accepts duplicate cart IDs.", now: "One cart makes one order", hint: "Try pressing Place order twice." },
+  { row: "r-faint", title: "Returns text fails WCAG contrast", text: "On the screen, contrast is 1.6:1. The minimum is 4.5:1.", now: "The returns note is readable", hint: "Try tapping the text that's hard to read." }
 ];
+const UNIT_CENTS = 4412, SHIP_CENTS = 600;
 let found, fixed, qty, orders, id;
+const sumFor = q => (q * UNIT_CENTS + SHIP_CENTS) / 100;
+const totalFor = q => {
+  const sum = sumFor(q);
+  return fixed ? sum : Math.ceil(sum);
+};
 const money = n => (n < 0 ? "−$" : "$") + Math.abs(n).toFixed(2);
 const log = (text, kind) => {
   const p = document.createElement("p");
@@ -48,7 +54,7 @@ const find = i => {
 /* The 3D stack. lift() takes the sheets apart, fold() closes them again. */
 const stage = $("stage"), stack = $("stack"), app = $("app");
 const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-const parts = [["total = items + 6 + 10", "total = items + 6"], ["1047  desk lamp   -1", "CHECK (qty >= 1)"], ["Orders: same cart, x2", "Orders: 1 per cart"]];
+const parts = [["total = Math.ceil(sum)", "total = round2(sum)"], ["qty: -1 (no CHECK rule)", "CHECK (qty >= 1)"], ["POST /orders  (no key)", "idempotencyKey: cart.id"]];
 let open = false, turn, base = 57, timer, dragged = false;
 const place = el => { let x = 0, y = 0; for (let n = el; n && n !== app; n = n.offsetParent) { x += n.offsetLeft; y += n.offsetTop; } return { x, y, w: el.offsetWidth, h: el.offsetHeight }; };
 const pose = () => {
@@ -118,8 +124,8 @@ stage.addEventListener("click", e => { if (open && !dragged && !app.contains(e.t
 addEventListener("resize", () => { mark(); pose(); });
 const draw = () => {
   $("qty").textContent = String(qty).replace("-", "−");
-  $("items").textContent = money(qty * 40);
-  $("total").textContent = money(qty * 40 + (fixed ? 6 : 16));
+  $("items").textContent = money((qty * UNIT_CENTS) / 100);
+  $("total").textContent = money(totalFor(qty));
   $("place").disabled = fixed && orders > 0;
   $("place").textContent = fixed && orders > 0 ? "Order placed" : "Place order";
   $("orders").textContent = !orders ? "" : orders === 1 ? "1 order placed. Thank you." : orders + " orders placed. " + orders + " payments taken.";
@@ -128,31 +134,33 @@ const start = () => {
   found = new Set([0]); fixed = false; qty = 1; orders = 0; id = 1041;
   $("log").replaceChildren();
   log("GET /checkout 200");
-  log("total: expected 46.00, got 56.00", "bad");
+  log("sum = 50.12, Math.ceil(sum) = 51.00", "bad");
   list(); draw(); mark(); fold();
 };
 $("minus").onclick = () => {
-  if (fixed && qty <= 1) return log("qty stays at 1", "good");
+  if (fixed && qty <= 1) return log("CHECK (qty >= 1): stays at 1", "good");
   qty = Math.max(-9, qty - 1);
+  const s = sumFor(qty), t = totalFor(qty);
   draw();
-  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2), qty < 0 ? "bad" : "");
+  log(fixed ? `qty = ${qty}, total = ${t.toFixed(2)}` : `qty = ${qty}, sum = ${s.toFixed(2)}, ceil = ${t.toFixed(2)}`, qty < 0 ? "bad" : "");
   if (qty < 0) find(1);
 };
 $("plus").onclick = () => {
   qty = Math.min(9, qty + 1);
+  const s = sumFor(qty), t = totalFor(qty);
   draw();
-  log("qty = " + qty + ", total = " + (qty * 40 + (fixed ? 6 : 16)).toFixed(2));
+  log(fixed ? `qty = ${qty}, total = ${t.toFixed(2)}` : `qty = ${qty}, sum = ${s.toFixed(2)}, ceil = ${t.toFixed(2)}`);
 };
 $("place").onclick = () => {
   orders++; id++;
   draw();
   log("POST /orders 201, order " + id);
-  if (fixed) return log("button locked after one press", "good");
-  if (orders > 1) { log("same cart, charged again", "bad"); find(2); }
+  if (fixed) return log("idempotencyKey locked button", "good");
+  if (orders > 1) { log("duplicate cart, no idempotency key", "bad"); find(2); }
 };
 $("faint").onclick = () => {
-  if (fixed) return log("contrast 7.1, passes", "good");
-  log("contrast 1.6, minimum is 4.5", "bad");
+  if (fixed) return log("WCAG contrast 7.1:1, passes", "good");
+  log("WCAG contrast 1.6:1 (min 4.5:1)", "bad");
   find(3);
 };
 /* On a phone the button sits under the stack, so bring the stack back into view */
@@ -168,7 +176,7 @@ $("next").onclick = () => {
   fixed = true; orders = 0; qty = Math.max(1, qty);
   list(); draw(); lift(); say("Each cause is fixed at its own layer.");
   timer = setTimeout(fold, still ? 0 : moved ? 4200 : 3200);
-  ["total adds up", "qty can't go below 1", "one order for each cart", "returns note is readable"].forEach(t => log(t, "good"));
+  ["total rounds to the cent", "CHECK (qty >= 1) enforced", "idempotency key prevents duplicates", "returns note meets WCAG AA"].forEach(t => log(t, "good"));
 };
 start();
 

@@ -33,6 +33,7 @@ header nav svg{display:none}
 /* Opening */
 .hero{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,6vw,96px);align-items:end;padding-block:clamp(20px,3vw,44px) clamp(28px,3vw,44px)}
 .lead{font-size:18px;color:#c3d0ce;max-width:29em}
+.hero .lead{text-align:justify}
 .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
 /* The checkout and its inspector */

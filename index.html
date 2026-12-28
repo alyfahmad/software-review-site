@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Faultmark: software testing and code review</title>
-<meta name="description" content="More than 1,000 releases tested. We test software, read the code behind it, trace each bug to its cause, and can fix what we find.">
+<meta name="description" content="Backed by 150+ releases and 12+ years of combined QA experience. We read the code behind your software, trace every bug to its root cause, and handle fixes too.">
 <meta name="theme-color" content="#0a181a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23102427'/%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e3bd82' stroke-width='2.4'/%3E%3Ccircle cx='16' cy='16' r='3.6' fill='%23ff5b3d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,13 +43,15 @@
     </nav>
   </header>
 
+<!--  HERO Section-->
   <div class="hero">
     <h1>This checkout has four bugs. Can you find them?</h1>
     <div>
-      <p class="lead">We've tested more than 1,000 releases. We read the code behind your software, trace each bug to its cause and write it up. We can fix it too.</p>
+      <h4>Full-stack QA &amp; debugging for teams that move fast.</h4>
+      <p class="lead">We read the code behind your software and trace every bug to its root cause from the frontend straight to the logs. Backed by <strong>150+</strong> releases, hundreds of sprints, and <strong>12+ years</strong> of combined QA experience, we help you ship with confidence. Need the fix, not just the bug report? We handle that, too.</p>
       <div class="acts">
-        <a class="btn" href="contact.html">Request a review</a>
-        <a class="btn line" href="packages.html">See the packages</a>
+        <a class="btn" href="contact.html">Request A Review</a>
+        <a class="btn line" href="packages.html">See Our Packages</a>
       </div>
     </div>
   </div>
@@ -73,6 +75,7 @@ for (const i of cart)
   items += i.price
     * i.qty;
 const delivery = 6;
+const sum = items + 6;
 
 
 render({ items,
@@ -88,9 +91,9 @@ form.onsubmit = pay;</pre>
           <h3 data-el="h3.title">Your order</h3>
           <div class="row" id="r-qty" data-n="2"><span class="item"><img src="img/lamp.webp" width="44" height="44" alt="">Desk lamp</span>
             <span class="qty" data-el="div.quantity"><button type="button" id="minus" aria-label="One fewer lamp"><svg class="i" aria-hidden="true"><use href="#i-minus"/></svg></button><output id="qty">1</output><button type="button" id="plus" aria-label="One more lamp"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div>
-          <div class="row" data-el="div.items"><span>Lamps, $40 each</span><span class="num" id="items">$40.00</span></div>
+          <div class="row" data-el="div.items"><span>Lamps, $44.12 each</span><span class="num" id="items">$44.12</span></div>
           <div class="row" data-el="div.delivery"><span>Delivery</span><span class="num">$6.00</span></div>
-          <div class="row total" id="r-total" data-n="1" data-el="div.total"><span>Total</span><span class="num" id="total">$56.00</span></div>
+          <div class="row total" id="r-total" data-n="1" data-el="div.total"><span>Total</span><span class="num" id="total">$51.00</span></div>
           <div class="row" id="r-place" data-n="3" style="padding-block:10px"><button type="button" class="place" id="place" data-el="button.place-order">Place order</button></div>
           <div class="orders" id="orders" role="status"></div>
           <div class="row" id="r-faint" data-n="4" style="border:0"><button type="button" class="faint" id="faint" data-el="small.returns">Lamps can't be returned once opened.</button></div>
@@ -119,7 +122,8 @@ form.onsubmit = pay;</pre>
 </div>
 
 <main>
-  <section id="services">
+<!--  Services Sectio-->
+  <section id="servicnes">
     <div class="wrap trace">
       <h2>We follow each bug down to its cause</h2>
       <figure><img src="img/layers.webp" width="1200" height="1350" loading="lazy" alt="The checkout lifted apart into layers: the screen, the code, the database and the connected services. Red lines run from the bugs on the screen down to their causes."></figure>
