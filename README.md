@@ -2,6 +2,8 @@
 
 A static site with no build step and no back end. Every link is relative, so it works on GitHub Pages and on any other host.
 
+- `packages.md`: single source of truth for package details, prices, and the comparison table
+- `sync_packages.py`: updates `packages.html`, `index.html`, and `contact.html` from `packages.md`
 - `index.html`: home page with the sample checkout
 - `packages.html`: the four packages and what each one covers
 - `faq.html`: questions and answers
@@ -22,9 +24,37 @@ The header and footer are repeated in each page, so change them in all four.
 
 `data-email` is the address a visitor sees if sending fails.
 
-## Prices
+## Editing packages and prices
 
-Each package in `packages.html` has an empty `<p class="price" hidden></p>`. Type the price in it and remove `hidden`.
+### What it is
+
+- `packages.md`: a plain Markdown file containing every package's details, price, and the comparison table.
+- `sync_packages.py`: a small Python 3 helper script (standard library only, no extra installs) that copies `packages.md` into the three pages where packages appear:
+  - `packages.html` (package cards and comparison table)
+  - `index.html` (package list on the home page)
+  - `contact.html` (package dropdown in the enquiry form)
+
+### Why it works this way
+
+Browsers don't render Markdown directly, and package info is repeated across three HTML files. Editing `packages.md` once and running the script keeps everything in sync while leaving the site 100% static — no database, no server, and no Python runtime needed on your hosting site. The generated HTML works when opened directly (`file://`), loads immediately, and is easy for search engines to read.
+
+### How to use it
+
+1. Edit `packages.md`:
+   - `ID`: unique URL-safe identifier (letters, numbers, hyphens) used in links like `packages.html#black-box` and `contact.html?package=black-box`.
+   - `Icon`: one of `surface`, `deep`, `fix`, or `loop`.
+   - `Price`: type a price to display it, or leave blank to keep it hidden.
+   - `Summary`: short line shown on `index.html` (defaults to `Description` if left blank).
+   - `Description`, `What we need`, and `Includes` bullets: shown on the package card in `packages.html`.
+   - `## Comparison` table: use `Yes` (checkmark), `No` (blank/not included), or any custom label such as `Optional` or `Add-on`.
+2. Run the script to update the HTML files:
+
+```bash
+python sync_packages.py
+```
+
+   Only the sections between `<!-- packages:...:start -->` and `<!-- packages:...:end -->` markers are updated; everything else stays untouched.
+3. Review and commit the updated HTML files (and `packages.md`) before publishing. Your host only needs the static site files.
 
 ## Icons
 
